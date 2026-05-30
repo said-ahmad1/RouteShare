@@ -1,0 +1,294 @@
+import * as ImagePicker from 'expo-image-picker';
+import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
+import React, { useState } from 'react';
+import {
+  Alert,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+
+import { ActionButton } from '../../components/ActionButton';
+import { Avatar } from '../../components/Avatar';
+import { EmptyState } from '../../components/EmptyState';
+import { FormInput } from '../../components/FormInput';
+import { RideCard } from '../../components/RideCard';
+import { ScreenContainer } from '../../components/ScreenContainer';
+import { ScreenHeader } from '../../components/ScreenHeader';
+import { palette, radius, spacing, typography } from '../../constants/theme';
+import { useApp } from '../../context/AppContext';
+import type { MainTabParamList } from '../../navigation/types';
+
+type ProfileScreenProps = BottomTabScreenProps<MainTabParamList, 'Profile'>;
+
+export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
+  const { currentUser, myRides, logout, updateProfile } = useApp();
+  const [isEditVisible, setIsEditVisible] = useState(false);
+  const [fullName, setFullName] = useState(currentUser?.fullName ?? '');
+  const [email, setEmail] = useState(currentUser?.email ?? '');
+  const [isSaving, setIsSaving] = useState(false);
+  const [isUpdatingPhoto, setIsUpdatingPhoto] = useState(false);
+
+  if (!currentUser) {
+    return (
+      <ScreenContainer>
+        <EmptyState
+          description="Log in to manage your profile and your posted rides."
+          icon="person-circle-outline"
+          title="No active session"
+        />
+      </ScreenContainer>
+    );
+  }
+
+  const openEditModal = () => {
+    setFullName(currentUser.fullName);
+    setEmail(currentUser.email);
+    setIsEditVisible(true);
+  };
+
+  const handlePhotoChange = async () => {
+    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permission.granted) {
+      Alert.alert('Photo access needed', 'Please allow access so you can change your profile photo.');
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.8,
+    });
+
+    if (result.canceled) {
+      return;
+    }
+
+    try {
+      setIsUpdatingPhoto(true);
+      await updateProfile({
+        fullName: currentUser.fullName,
+        email: currentUser.email,
+        photoUri: result.assets[0]?.uri,
+      });
+    } catch (error) {
+      Alert.alert('Unable to update photo', error instanceof Error ? error.message : 'Please try again.');
+    } finally {
+      setIsUpdatingPhoto(false);
+    }
+  };
+
+  const handleSaveProfile = async () => {
+    try {
+      setIsSaving(true);
+      await updateProfile({
+        fullName: fullName.trim(),
+        email: email.trim(),
+        photoUri: currentUser.photoUri,
+      });
+      setIsEditVisible(false);
+    } catch (error) {
+      Alert.alert('Unable to save profile', error instanceof Error ? error.message : 'Please try again.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleLogout = () => {
+    Alert.alert('Logout', 'Are you sure you want to sign out of Routeshare?', [
+      { style: 'cancel', text: 'Cancel' },
+      {
+        style: 'destructive',
+        text: 'Logout',
+        onPress: () => {
+          void (async () => {
+            await logout();
+            navigation.getParent()?.reset({
+              index: 0,
+              routes: [{ name: 'Login' }],
+            });
+          })();
+        },
+      },
+    ]);
+  };
+
+  return (
+    <ScreenContainer>
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <ScreenHeader
+          subtitle="Update your details, manage your ride posts, and keep your account ready for the next trip."
+          title="Profile"
+        />
+
+        <View style={styles.profileCard}>
+          <Pressable onPress={handlePhotoChange} style={styles.avatarWrap}>
+            <Avatar name={currentUser.fullName} size={96} uri={currentUser.photoUri} />
+            <View style={styles.cameraBadge}>
+              <Ionicons
+                color={palette.surface}
+                name={isUpdatingPhoto ? 'sync-outline' : 'camera-outline'}
+                size={16}
+              />
+            </View>
+          </Pressable>
+
+          <Text style={styles.name}>{currentUser.fullName}</Text>
+          <Text style={styles.email}>{currentUser.email}</Text>
+
+          <View style={styles.actions}>
+            <ActionButton
+              compact
+              icon="create-outline"
+              onPress={openEditModal}
+              title="Edit profile"
+              variant="secondary"
+            />
+            <ActionButton compact icon="log-out-outline" onPress={handleLogout} title="Logout" variant="danger" />
+          </View>
+        </View>
+
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>My posted rides</Text>
+          <Text style={styles.sectionCount}>{myRides.length} total</Text>
+        </View>
+
+        {myRides.length ? (
+          myRides.map((ride) => <RideCard key={ride.id} ride={ride} showMessageButton={false} />)
+        ) : (
+          <EmptyState
+            description="Once you publish a ride, it will show up here."
+            icon="car-outline"
+            title="No posted rides yet"
+          />
+        )}
+      </ScrollView>
+
+      <Modal
+        animationType="fade"
+        onRequestClose={() => setIsEditVisible(false)}
+        transparent
+        visible={isEditVisible}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalCard}>
+            <Text style={styles.modalTitle}>Edit profile</Text>
+            <View style={styles.modalForm}>
+              <FormInput
+                icon="person-outline"
+                label="Full name"
+                onChangeText={setFullName}
+                placeholder="Your full name"
+                value={fullName}
+              />
+              <FormInput
+                autoCapitalize="none"
+                icon="mail-outline"
+                keyboardType="email-address"
+                label="Email"
+                onChangeText={setEmail}
+                placeholder="you@example.com"
+                value={email}
+              />
+            </View>
+            <ActionButton
+              icon="save-outline"
+              loading={isSaving}
+              onPress={handleSaveProfile}
+              title="Save changes"
+            />
+            <ActionButton
+              icon="close-outline"
+              onPress={() => setIsEditVisible(false)}
+              title="Cancel"
+              variant="ghost"
+            />
+          </View>
+        </View>
+      </Modal>
+    </ScreenContainer>
+  );
+};
+
+const styles = StyleSheet.create({
+  content: {
+    paddingBottom: 140,
+    paddingTop: spacing.md,
+  },
+  profileCard: {
+    alignItems: 'center',
+    backgroundColor: palette.surface,
+    borderRadius: radius.lg,
+    gap: spacing.md,
+    marginBottom: spacing.xxl,
+    padding: spacing.xl,
+  },
+  avatarWrap: {
+    marginBottom: spacing.sm,
+  },
+  cameraBadge: {
+    alignItems: 'center',
+    backgroundColor: palette.primary,
+    borderRadius: radius.pill,
+    bottom: 0,
+    height: 32,
+    justifyContent: 'center',
+    position: 'absolute',
+    right: 0,
+    width: 32,
+  },
+  name: {
+    color: palette.text,
+    fontSize: typography.heading,
+    fontWeight: '800',
+  },
+  email: {
+    color: palette.textMuted,
+    fontSize: typography.body,
+  },
+  actions: {
+    flexDirection: 'row',
+    gap: spacing.md,
+    marginTop: spacing.md,
+  },
+  sectionHeader: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: spacing.lg,
+  },
+  sectionTitle: {
+    color: palette.text,
+    fontSize: typography.heading,
+    fontWeight: '800',
+  },
+  sectionCount: {
+    color: palette.textMuted,
+    fontSize: typography.body,
+  },
+  modalOverlay: {
+    alignItems: 'center',
+    backgroundColor: palette.overlay,
+    flex: 1,
+    justifyContent: 'center',
+    padding: spacing.xl,
+  },
+  modalCard: {
+    backgroundColor: palette.surface,
+    borderRadius: radius.lg,
+    gap: spacing.lg,
+    padding: spacing.xl,
+    width: '100%',
+  },
+  modalTitle: {
+    color: palette.text,
+    fontSize: typography.heading,
+    fontWeight: '800',
+  },
+  modalForm: {
+    gap: spacing.lg,
+  },
+});
