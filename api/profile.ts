@@ -1,22 +1,22 @@
-import type { UpdateProfileInput } from '../types';
-import { findUserById, updateUser } from './mockData';
+import { apiClient } from './client';
+import type { UpdateProfileInput, User } from '../types';
 
-const wait = (duration = 400) => new Promise((resolve) => setTimeout(resolve, duration));
+type UserEnvelope = {
+  user: User;
+};
 
 export const profileApi = {
-  getProfile: async (userId: string) => {
-    await wait(250);
-
-    const user = findUserById(userId);
-    if (!user) {
-      throw new Error('Unable to restore the saved session.');
-    }
-
-    return user;
+  getProfile: async (): Promise<User> => {
+    const { data } = await apiClient.get<UserEnvelope>('/users/me');
+    return data.user;
   },
 
-  updateProfile: async (userId: string, payload: UpdateProfileInput) => {
-    await wait(450);
-    return updateUser(userId, payload);
+  updateProfile: async (_userId: string, payload: UpdateProfileInput): Promise<User> => {
+    const { data } = await apiClient.patch<UserEnvelope>('/users/me', {
+      fullName: payload.fullName,
+      email: payload.email,
+      photoUri: payload.photoUri ?? null,
+    });
+    return data.user;
   },
 };

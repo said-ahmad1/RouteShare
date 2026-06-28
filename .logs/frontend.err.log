@@ -1,0 +1,17 @@
+E:\rootshare\frontend\routeshare\node_modules\expo\node_modules\@expo\cli\build\src\utils\errors.js:130
+    throw error;
+    ^
+
+Error: UNKNOWN: unknown error, lstat 'E:\rootshare\frontend\routeshare\node_modules\.react-native-maps-ojM0SGMT\ios\AirGoogleMaps\Resources\?\E:\rootshare\frontend\routeshare\node_modules\.react-native-maps-ojM0SGMT\ios\AirGoogleMaps\Resources'
+    at Object.lstat (node:internal/fs/promises:1029:18)
+    at FallbackWatcher._processChange (E:\rootshare\frontend\routeshare\node_modules\metro-file-map\src\watchers\FallbackWatcher.js:205:20)
+Emitted 'error' event at:
+    at FallbackWatcher.emitError (E:\rootshare\frontend\routeshare\node_modules\metro-file-map\src\watchers\AbstractWatcher.js:70:19)
+    at E:\rootshare\frontend\routeshare\node_modules\metro-file-map\src\watchers\FallbackWatcher.js:193:25 {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'lstat',
+  path: 'E:\\rootshare\\frontend\\routeshare\\node_modules\\.react-native-maps-ojM0SGMT\\ios\\AirGoogleMaps\\Resources\\?\\E:\\rootshare\\frontend\\routeshare\\node_modules\\.react-native-maps-ojM0SGMT\\ios\\AirGoogleMaps\\Resources'
+}
+
+Node.js v24.15.0

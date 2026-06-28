@@ -1,0 +1,79 @@
+
+> routeshare@1.0.0 web
+> expo start --web --port 8082
+
+Starting project at E:\rootshare\frontend\routeshare
+Starting Metro Bundler
+Waiting on http://localhost:8082
+Logs for your project will appear below.
+Web node_modules\expo\AppEntry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+λ node_modules\expo-router\node\render.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+λ Bundled 3074ms node_modules\expo-router\node\render.js (706 modules)
+Web Bundling failed 3288ms node_modules\expo\AppEntry.js (1373 modules)
+
+Metro error: Unable to resolve module socket.io-client from E:\rootshare\frontend\routeshare\services\realtime.ts: socket.io-client could not be found within the project or in these directories:
+  node_modules
+[0m [90m 45 |[39m     [36mif[39m ([33m![39m[36mthis[39m[33m.[39msocketFactoryPromise) {
+ [90m 46 |[39m       [90m// eslint-disable-next-line import/no-unresolved[39m
+[31m[1m>[22m[39m[90m 47 |[39m       [36mthis[39m[33m.[39msocketFactoryPromise [33m=[39m [36mimport[39m([32m'socket.io-client'[39m)
+ [90m    |[39m                                           [31m[1m^[22m[39m
+ [90m 48 |[39m         [33m.[39mthen((module) [33m=>[39m module[33m.[39mio)
+ [90m 49 |[39m         [33m.[39m[36mcatch[39m([36masync[39m () [33m=>[39m ([36mawait[39m [36mimport[39m([32m'./socketIoShim'[39m))[33m.[39mio)[33m;[39m
+ [90m 50 |[39m     }[0m
+
+Import stack:
+
+ services\realtime.ts
+ | import "socket.io-client"
+
+ context\AppContext.tsx
+ | import "../services/realtime"
+
+ App.tsx
+ | import "./context/AppContext"
+
+ node_modules\expo\AppEntry.js
+ | import "../../App"
+
+ 
+ | import "./node_modules/expo/AppEntry"
+
+
+Call Stack
+  <unknown> (services\realtime.ts)
+Web Bundled 313ms node_modules\expo-router\_error.js (282 modules)
+ LOG  [web] Logs will appear in the browser console
+Web node_modules\expo\AppEntry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+λ Bundled 23ms node_modules\expo-router\node\render.js (1 module)
+Web Bundling failed 1469ms node_modules\expo\AppEntry.js (1367 modules)
+
+Metro error: Unable to resolve module socket.io-client from E:\rootshare\frontend\routeshare\services\realtime.ts: socket.io-client could not be found within the project or in these directories:
+  node_modules
+[0m [90m 45 |[39m     [36mif[39m ([33m![39m[36mthis[39m[33m.[39msocketFactoryPromise) {
+ [90m 46 |[39m       [90m// eslint-disable-next-line import/no-unresolved[39m
+[31m[1m>[22m[39m[90m 47 |[39m       [36mthis[39m[33m.[39msocketFactoryPromise [33m=[39m [36mimport[39m([32m'socket.io-client'[39m)
+ [90m    |[39m                                           [31m[1m^[22m[39m
+ [90m 48 |[39m         [33m.[39mthen((module) [33m=>[39m module[33m.[39mio)
+ [90m 49 |[39m         [33m.[39m[36mcatch[39m([36masync[39m () [33m=>[39m ([36mawait[39m [36mimport[39m([32m'./socketIoShim'[39m))[33m.[39mio)[33m;[39m
+ [90m 50 |[39m     }[0m
+
+Import stack:
+
+ services\realtime.ts
+ | import "socket.io-client"
+
+ context\AppContext.tsx
+ | import "../services/realtime"
+
+ App.tsx
+ | import "./context/AppContext"
+
+ node_modules\expo\AppEntry.js
+ | import "../../App"
+
+ 
+ | import "./node_modules/expo/AppEntry"
+
+
+Call Stack
+  <unknown> (services\realtime.ts)

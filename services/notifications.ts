@@ -1,5 +1,8 @@
 import * as Notifications from 'expo-notifications';
+import Constants from 'expo-constants';
 import { Platform } from 'react-native';
+
+import { notificationsApi } from '../api/notifications';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -12,6 +15,12 @@ Notifications.setNotificationHandler({
 });
 
 let isConfigured = false;
+let registeredPushToken: string | null = null;
+
+const projectId =
+  Constants.easConfig?.projectId ??
+  Constants.expoConfig?.extra?.eas?.projectId ??
+  Constants.manifest2?.extra?.eas?.projectId;
 
 export const configureNotifications = async () => {
   if (isConfigured) {
@@ -38,6 +47,33 @@ export const configureNotifications = async () => {
   } catch (error) {
     console.warn('Notifications are unavailable in the current Expo environment.', error);
     return false;
+  }
+};
+
+export const registerPushNotifications = async () => {
+  const ready = await configureNotifications();
+  if (!ready || !projectId) {
+    return null;
+  }
+
+  try {
+    const token = await Notifications.getExpoPushTokenAsync({ projectId });
+    if (registeredPushToken === token.data) {
+      return token.data;
+    }
+
+    await notificationsApi.registerPushToken({
+      token: token.data,
+      platform:
+        Platform.OS === 'ios' || Platform.OS === 'android' || Platform.OS === 'web'
+          ? Platform.OS
+          : 'unknown',
+    });
+    registeredPushToken = token.data;
+    return token.data;
+  } catch (error) {
+    console.warn('Unable to register push notifications.', error);
+    return null;
   }
 };
 

@@ -1,45 +1,110 @@
-import { createMessage, createNotification, listMessages } from './mockData';
+import { apiClient } from './client';
+import type { ChatMessage, ConversationSummary, MessageAttachment } from '../types';
 
-const wait = (duration = 350) => new Promise((resolve) => setTimeout(resolve, duration));
+type ConversationListEnvelope = {
+  conversations: ConversationSummary[];
+  unreadTotal: number;
+};
 
-const cannedReplies = [
-  'That works for me.',
-  'Sounds good. I will confirm shortly.',
-  'Perfect, thanks for the quick reply.',
-  'Nice, I can meet you at the pickup point.',
-];
+type MessagesEnvelope = {
+  messages: ChatMessage[];
+};
+
+type MessageEnvelope = {
+  message: ChatMessage | null;
+};
+
+type ConversationEnvelope = {
+  conversation: ConversationSummary;
+};
+
+type BlockEnvelope = {
+  block: Record<string, unknown>;
+};
+
+type ReportEnvelope = {
+  report: Record<string, unknown>;
+};
 
 export const chatApi = {
-  getConversation: async (currentUserId: string, participantId: string) => {
-    await wait();
-    return listMessages(currentUserId, participantId);
+  listConversations: async (): Promise<ConversationListEnvelope> => {
+    const { data } = await apiClient.get<ConversationListEnvelope>('/conversations');
+    return data;
   },
 
-  sendMessage: async (currentUserId: string, participantId: string, text: string) => {
-    await wait(180);
-    return createMessage(currentUserId, participantId, text);
-  },
-
-  createAutomatedReply: async (currentUserId: string, participantId: string, participantName: string) => {
-    await wait(900);
-
-    const reply = createMessage(
-      participantId,
-      currentUserId,
-      cannedReplies[Math.floor(Math.random() * cannedReplies.length)]
-    );
-
-    createNotification(currentUserId, {
-      actor: {
-        id: participantId,
-        fullName: participantName,
-        email: `${participantId}@routeshare.app`,
-      },
-      title: `${participantName} sent you a message`,
-      body: reply.text,
-      type: 'message',
+  startConversation: async (payload: {
+    participantId: string;
+    rideId?: string | null;
+    bookingId?: string | null;
+    type?: 'RIDE' | 'ADMIN' | 'DIRECT';
+  }): Promise<ConversationSummary> => {
+    const { data } = await apiClient.post<ConversationEnvelope>('/conversations', {
+      participantId: payload.participantId,
+      rideId: payload.rideId ?? undefined,
+      bookingId: payload.bookingId ?? undefined,
+      type: payload.type ?? 'DIRECT',
     });
 
-    return reply;
+    return data.conversation;
+  },
+
+  getConversation: async (conversationId: string, cursor?: string, take = 50): Promise<ChatMessage[]> => {
+    const { data } = await apiClient.get<MessagesEnvelope>(`/conversations/${conversationId}/messages`, {
+      params: {
+        cursor,
+        take,
+      },
+    });
+
+    return data.messages;
+  },
+
+  sendMessage: async (
+    conversationId: string,
+    text: string,
+    attachments: MessageAttachment[] = []
+  ): Promise<ChatMessage> => {
+    const { data } = await apiClient.post<MessageEnvelope>(`/conversations/${conversationId}/messages`, {
+      text,
+      attachments,
+    });
+
+    return data.message as ChatMessage;
+  },
+
+  markConversationRead: async (conversationId: string, messageId?: string): Promise<ChatMessage | null> => {
+    const { data } = await apiClient.post<MessageEnvelope>(`/conversations/${conversationId}/read`, {
+      messageId,
+    });
+
+    return data.message ?? null;
+  },
+
+  blockUser: async (conversationId: string, userId: string, reason?: string) => {
+    const { data } = await apiClient.post<BlockEnvelope>(`/conversations/${conversationId}/block`, {
+      userId,
+      reason,
+    });
+
+    return data.block;
+  },
+
+  reportUser: async (
+    conversationId: string,
+    reportedUserId: string,
+    reason: string,
+    details?: string,
+    rideId?: string | null,
+    messageId?: string | null
+  ) => {
+    const { data } = await apiClient.post<ReportEnvelope>(`/conversations/${conversationId}/report`, {
+      reportedUserId,
+      reason,
+      details,
+      rideId: rideId ?? undefined,
+      messageId: messageId ?? undefined,
+    });
+
+    return data.report;
   },
 };

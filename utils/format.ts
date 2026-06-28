@@ -67,6 +67,30 @@ export const formatRelativeTime = (value: string | Date) => {
 export const formatPrice = (price?: number | null) =>
   typeof price === 'number' ? `PKR ${Math.round(price).toLocaleString('en-US')}` : 'Discuss in chat';
 
+export const formatDistance = (meters?: number | null) => {
+  if (!meters) {
+    return 'Distance unavailable';
+  }
+
+  const kilometers = meters / 1000;
+  return `${kilometers >= 10 ? Math.round(kilometers) : kilometers.toFixed(1)} km`;
+};
+
+export const formatEta = (seconds?: number | null) => {
+  if (!seconds) {
+    return 'ETA unavailable';
+  }
+
+  const minutes = Math.max(1, Math.round(seconds / 60));
+  if (minutes < 60) {
+    return `${minutes} min`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+  return remainingMinutes ? `${hours} hr ${remainingMinutes} min` : `${hours} hr`;
+};
+
 export const isSameCalendarDay = (first: string | Date, second: string | Date) =>
   sameDay(new Date(first), new Date(second));
 

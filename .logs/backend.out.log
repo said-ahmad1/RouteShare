@@ -1,0 +1,171 @@
+
+> routeshare-backend@1.0.0 dev
+> tsx watch src/server.ts
+
+[2026-06-21 12:01:33.720 +0500] [33mWARN[39m (7040): [36mMongoDB connection failed, starting in-memory MongoDB for local development[39m
+    error: {
+      "message": "connect ECONNREFUSED 127.0.0.1:27017",
+      "errorLabelSet": {},
+      "reason": {
+        "type": "Unknown",
+        "servers": {
+          "127.0.0.1:27017": {
+            "address": "127.0.0.1:27017",
+            "type": "Unknown",
+            "hosts": [],
+            "passives": [],
+            "arbiters": [],
+            "tags": {},
+            "minWireVersion": 0,
+            "maxWireVersion": 0,
+            "roundTripTime": -1,
+            "minRoundTripTime": 0,
+            "lastUpdateTime": 217407046,
+            "lastWriteDate": 0,
+            "error": {
+              "errorLabelSet": {},
+              "beforeHandshake": false
+            },
+            "topologyVersion": null,
+            "setName": null,
+            "setVersion": null,
+            "electionId": null,
+            "logicalSessionTimeoutMinutes": null,
+            "maxMessageSizeBytes": null,
+            "maxWriteBatchSize": null,
+            "maxBsonObjectSize": null,
+            "primary": null,
+            "me": null,
+            "$clusterTime": null,
+            "iscryptd": false
+          }
+        },
+        "stale": false,
+        "compatible": true,
+        "heartbeatFrequencyMS": 10000,
+        "localThresholdMS": 15,
+        "setName": null,
+        "maxElectionId": null,
+        "maxSetVersion": null,
+        "commonWireVersion": 0,
+        "logicalSessionTimeoutMinutes": null
+      },
+      "cause": {
+        "type": "Unknown",
+        "servers": {
+          "127.0.0.1:27017": {
+            "address": "127.0.0.1:27017",
+            "type": "Unknown",
+            "hosts": [],
+            "passives": [],
+            "arbiters": [],
+            "tags": {},
+            "minWireVersion": 0,
+            "maxWireVersion": 0,
+            "roundTripTime": -1,
+            "minRoundTripTime": 0,
+            "lastUpdateTime": 217407046,
+            "lastWriteDate": 0,
+            "error": {
+              "errorLabelSet": {},
+              "beforeHandshake": false
+            },
+            "topologyVersion": null,
+            "setName": null,
+            "setVersion": null,
+            "electionId": null,
+            "logicalSessionTimeoutMinutes": null,
+            "maxMessageSizeBytes": null,
+            "maxWriteBatchSize": null,
+            "maxBsonObjectSize": null,
+            "primary": null,
+            "me": null,
+            "$clusterTime": null,
+            "iscryptd": false
+          }
+        },
+        "stale": false,
+        "compatible": true,
+        "heartbeatFrequencyMS": 10000,
+        "localThresholdMS": 15,
+        "setName": null,
+        "maxElectionId": null,
+        "maxSetVersion": null,
+        "commonWireVersion": 0,
+        "logicalSessionTimeoutMinutes": null
+      }
+    }
+[2026-06-21 12:01:33.726 +0500] [31mERROR[39m (7040): [36mMongoDB connection error[39m
+    err: {
+      "type": "MongoServerSelectionError",
+      "message": "connect ECONNREFUSED 127.0.0.1:27017: connect ECONNREFUSED 127.0.0.1:27017: connect ECONNREFUSED 127.0.0.1:27017",
+      "stack":
+          MongoServerSelectionError: connect ECONNREFUSED 127.0.0.1:27017
+              at Topology.selectServer (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\sdam\topology.ts:635:30)
+              at async Topology._connect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\sdam\topology.ts:467:22)
+              at async Topology.connect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\sdam\topology.ts:404:7)
+              at async topologyConnect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\mongo_client.ts:695:9)
+              at async MongoClient._connect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\mongo_client.ts:707:7)
+              at async MongoClient.connect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\mongo_client.ts:619:7)
+              at async NativeConnection.createClient (E:\rootshare\frontend\routeshare\backend\node_modules\mongoose\lib\drivers\node-mongodb-native\connection.js:351:3)
+              at async NativeConnection.openUri (E:\rootshare\frontend\routeshare\backend\node_modules\mongoose\lib\connection.js:1098:5)
+              at async connectDatabase (E:\rootshare\frontend\routeshare\backend\src\lib\mongoose.ts:18:5)
+              at async bootstrap (E:\rootshare\frontend\routeshare\backend\src\server.ts:13:3)
+          caused by: MongoNetworkError: connect ECONNREFUSED 127.0.0.1:27017
+              at Socket.<anonymous> (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\cmap\connect.ts:395:16)
+              at Object.onceWrapper (node:events:631:26)
+              at Socket.emit (node:events:509:28)
+              at emitErrorNT (node:internal/streams/destroy:170:8)
+              at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+              at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+          caused by: Error: connect ECONNREFUSED 127.0.0.1:27017
+              at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+      "errorLabelSet": {},
+      "reason": {
+        "type": "Unknown",
+        "servers": {
+          "127.0.0.1:27017": {
+            "address": "127.0.0.1:27017",
+            "type": "Unknown",
+            "hosts": [],
+            "passives": [],
+            "arbiters": [],
+            "tags": {},
+            "minWireVersion": 0,
+            "maxWireVersion": 0,
+            "roundTripTime": -1,
+            "minRoundTripTime": 0,
+            "lastUpdateTime": 217407046,
+            "lastWriteDate": 0,
+            "error": {
+              "errorLabelSet": {},
+              "beforeHandshake": false
+            },
+            "topologyVersion": null,
+            "setName": null,
+            "setVersion": null,
+            "electionId": null,
+            "logicalSessionTimeoutMinutes": null,
+            "maxMessageSizeBytes": null,
+            "maxWriteBatchSize": null,
+            "maxBsonObjectSize": null,
+            "primary": null,
+            "me": null,
+            "$clusterTime": null,
+            "iscryptd": false
+          }
+        },
+        "stale": false,
+        "compatible": true,
+        "heartbeatFrequencyMS": 10000,
+        "localThresholdMS": 15,
+        "setName": null,
+        "maxElectionId": null,
+        "maxSetVersion": null,
+        "commonWireVersion": 0,
+        "logicalSessionTimeoutMinutes": null
+      }
+    }
+[2026-06-21 12:01:34.801 +0500] [32mINFO[39m (7040): [36mIn-memory MongoDB connected[39m
+12:25:09 pm [tsx] change in ./src\config\env.ts Rerunning...
+c

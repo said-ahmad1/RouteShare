@@ -25,13 +25,20 @@ expo-env.d.ts
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+uploads/
+backend/uploads/
+.mongo/
 
 # macOS
 .DS_Store
 *.pem
 
 # local env files
+.env
+.env.*
 .env*.local
+!.env.example
+!**/.env.example
 
 # typescript
 *.tsbuildinfo

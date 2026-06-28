@@ -1,6 +1,6 @@
 import { Feather, Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import type { RidePost } from '../types';
 import { formatPrice, formatRelativeTime, formatRideDateTime } from '../utils/format';
@@ -10,16 +10,20 @@ import { palette, radius, shadows, spacing, typography } from '../constants/them
 
 type RideCardProps = {
   ride: RidePost;
+  onPress?: () => void;
   onMessagePress?: () => void;
   showMessageButton?: boolean;
+  style?: StyleProp<ViewStyle>;
 };
 
 export const RideCard = ({
   ride,
+  onPress,
   onMessagePress,
   showMessageButton = true,
+  style,
 }: RideCardProps) => (
-  <Pressable style={styles.card}>
+  <Pressable onPress={onPress} style={({ pressed }) => [styles.card, pressed && styles.cardPressed, style]}>
     <View style={styles.authorRow}>
       <View style={styles.authorMeta}>
         <Avatar name={ride.author.fullName} size={46} uri={ride.author.photoUri} />
@@ -88,6 +92,9 @@ const styles = StyleSheet.create({
     gap: spacing.lg,
     marginBottom: spacing.lg,
     padding: spacing.xl,
+  },
+  cardPressed: {
+    opacity: 0.95,
   },
   authorRow: {
     alignItems: 'flex-start',

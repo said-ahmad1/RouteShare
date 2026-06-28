@@ -1,43 +1,40 @@
-import { apiClient } from './client';
-import { createUser, findUserByEmail } from './mockData';
-import type { AuthResponse, LoginInput, RegisterInput } from '../types';
+import axios from 'axios';
 
-const wait = (duration = 500) => new Promise((resolve) => setTimeout(resolve, duration));
+import { apiClient, apiRootUrl } from './client';
+import type { AuthResponse, LoginInput, RegisterInput, User } from '../types';
+
+type AuthEnvelope = {
+  user: User;
+};
+
+const unwrapUser = (response: AuthEnvelope): AuthResponse => ({
+  user: response.user,
+});
 
 export const authApi = {
   login: async (payload: LoginInput): Promise<AuthResponse> => {
-    await wait();
-
-    const existingUser = findUserByEmail(payload.email);
-    if (!existingUser) {
-      throw new Error('No account found for that email. Try registering first.');
-    }
-
-    return {
-      token: `mock-token-${existingUser.id}`,
-      user: existingUser,
-    };
+    const { data } = await apiClient.post<AuthEnvelope>('/auth/login', payload);
+    return unwrapUser(data);
   },
 
   register: async (payload: RegisterInput): Promise<AuthResponse> => {
-    await wait(700);
+    const { data } = await apiClient.post<AuthEnvelope>('/auth/register', payload);
+    return unwrapUser(data);
+  },
 
-    const existingUser = findUserByEmail(payload.email);
-    if (existingUser) {
-      throw new Error('That email is already in use.');
-    }
+  refresh: async (): Promise<AuthResponse> => {
+    const { data } = await apiClient.post<AuthEnvelope>('/auth/refresh');
+    return unwrapUser(data);
+  },
 
-    const newUser = createUser(payload.fullName, payload.email, payload.photoUri);
-
-    return {
-      token: `mock-token-${newUser.id}`,
-      user: newUser,
-    };
+  me: async (): Promise<User> => {
+    const { data } = await apiClient.get<AuthEnvelope>('/auth/me');
+    return data.user;
   },
 
   logout: async () => {
-    await wait(250);
+    await apiClient.post('/auth/logout');
   },
 
-  healthcheck: async () => apiClient.get('/health'),
+  healthcheck: async () => axios.get(`${apiRootUrl}/health`),
 };

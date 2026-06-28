@@ -1,0 +1,918 @@
+
+> routeshare-backend@1.0.0 dev
+> tsx watch src/server.ts
+
+11:41:59 am [tsx] change in ./src\lib\mongoose.ts Restarting...
+c11:42:02 am [tsx] change in ./src\models\message.model.ts Restarting...
+c11:42:06 am [tsx] change in ./src\models\report.model.ts Restarting...
+c[2026-06-21 11:42:11.700 +0500] [33mWARN[39m (21160): [36mMongoDB connection failed, starting in-memory MongoDB for local development[39m
+    error: {
+      "message": "connect ECONNREFUSED 127.0.0.1:27017",
+      "errorLabelSet": {},
+      "reason": {
+        "type": "Unknown",
+        "servers": {
+          "127.0.0.1:27017": {
+            "address": "127.0.0.1:27017",
+            "type": "Unknown",
+            "hosts": [],
+            "passives": [],
+            "arbiters": [],
+            "tags": {},
+            "minWireVersion": 0,
+            "maxWireVersion": 0,
+            "roundTripTime": -1,
+            "minRoundTripTime": 0,
+            "lastUpdateTime": 216244998,
+            "lastWriteDate": 0,
+            "error": {
+              "errorLabelSet": {},
+              "beforeHandshake": false
+            },
+            "topologyVersion": null,
+            "setName": null,
+            "setVersion": null,
+            "electionId": null,
+            "logicalSessionTimeoutMinutes": null,
+            "maxMessageSizeBytes": null,
+            "maxWriteBatchSize": null,
+            "maxBsonObjectSize": null,
+            "primary": null,
+            "me": null,
+            "$clusterTime": null,
+            "iscryptd": false
+          }
+        },
+        "stale": false,
+        "compatible": true,
+        "heartbeatFrequencyMS": 10000,
+        "localThresholdMS": 15,
+        "setName": null,
+        "maxElectionId": null,
+        "maxSetVersion": null,
+        "commonWireVersion": 0,
+        "logicalSessionTimeoutMinutes": null
+      },
+      "cause": {
+        "type": "Unknown",
+        "servers": {
+          "127.0.0.1:27017": {
+            "address": "127.0.0.1:27017",
+            "type": "Unknown",
+            "hosts": [],
+            "passives": [],
+            "arbiters": [],
+            "tags": {},
+            "minWireVersion": 0,
+            "maxWireVersion": 0,
+            "roundTripTime": -1,
+            "minRoundTripTime": 0,
+            "lastUpdateTime": 216244998,
+            "lastWriteDate": 0,
+            "error": {
+              "errorLabelSet": {},
+              "beforeHandshake": false
+            },
+            "topologyVersion": null,
+            "setName": null,
+            "setVersion": null,
+            "electionId": null,
+            "logicalSessionTimeoutMinutes": null,
+            "maxMessageSizeBytes": null,
+            "maxWriteBatchSize": null,
+            "maxBsonObjectSize": null,
+            "primary": null,
+            "me": null,
+            "$clusterTime": null,
+            "iscryptd": false
+          }
+        },
+        "stale": false,
+        "compatible": true,
+        "heartbeatFrequencyMS": 10000,
+        "localThresholdMS": 15,
+        "setName": null,
+        "maxElectionId": null,
+        "maxSetVersion": null,
+        "commonWireVersion": 0,
+        "logicalSessionTimeoutMinutes": null
+      }
+    }
+[2026-06-21 11:42:11.705 +0500] [31mERROR[39m (21160): [36mMongoDB connection error[39m
+    err: {
+      "type": "MongoServerSelectionError",
+      "message": "connect ECONNREFUSED 127.0.0.1:27017: connect ECONNREFUSED 127.0.0.1:27017: connect ECONNREFUSED 127.0.0.1:27017",
+      "stack":
+          MongoServerSelectionError: connect ECONNREFUSED 127.0.0.1:27017
+              at Topology.selectServer (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\sdam\topology.ts:635:30)
+              at async Topology._connect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\sdam\topology.ts:467:22)
+              at async Topology.connect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\sdam\topology.ts:404:7)
+              at async topologyConnect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\mongo_client.ts:695:9)
+              at async MongoClient._connect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\mongo_client.ts:707:7)
+              at async MongoClient.connect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\mongo_client.ts:619:7)
+              at async NativeConnection.createClient (E:\rootshare\frontend\routeshare\backend\node_modules\mongoose\lib\drivers\node-mongodb-native\connection.js:351:3)
+              at async NativeConnection.openUri (E:\rootshare\frontend\routeshare\backend\node_modules\mongoose\lib\connection.js:1098:5)
+              at async connectDatabase (E:\rootshare\frontend\routeshare\backend\src\lib\mongoose.ts:18:5)
+              at async bootstrap (E:\rootshare\frontend\routeshare\backend\src\server.ts:13:3)
+          caused by: MongoNetworkError: connect ECONNREFUSED 127.0.0.1:27017
+              at Socket.<anonymous> (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\cmap\connect.ts:395:16)
+              at Object.onceWrapper (node:events:631:26)
+              at Socket.emit (node:events:509:28)
+              at emitErrorNT (node:internal/streams/destroy:170:8)
+              at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+              at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+          caused by: Error: connect ECONNREFUSED 127.0.0.1:27017
+              at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+      "errorLabelSet": {},
+      "reason": {
+        "type": "Unknown",
+        "servers": {
+          "127.0.0.1:27017": {
+            "address": "127.0.0.1:27017",
+            "type": "Unknown",
+            "hosts": [],
+            "passives": [],
+            "arbiters": [],
+            "tags": {},
+            "minWireVersion": 0,
+            "maxWireVersion": 0,
+            "roundTripTime": -1,
+            "minRoundTripTime": 0,
+            "lastUpdateTime": 216244998,
+            "lastWriteDate": 0,
+            "error": {
+              "errorLabelSet": {},
+              "beforeHandshake": false
+            },
+            "topologyVersion": null,
+            "setName": null,
+            "setVersion": null,
+            "electionId": null,
+            "logicalSessionTimeoutMinutes": null,
+            "maxMessageSizeBytes": null,
+            "maxWriteBatchSize": null,
+            "maxBsonObjectSize": null,
+            "primary": null,
+            "me": null,
+            "$clusterTime": null,
+            "iscryptd": false
+          }
+        },
+        "stale": false,
+        "compatible": true,
+        "heartbeatFrequencyMS": 10000,
+        "localThresholdMS": 15,
+        "setName": null,
+        "maxElectionId": null,
+        "maxSetVersion": null,
+        "commonWireVersion": 0,
+        "logicalSessionTimeoutMinutes": null
+      }
+    }
+Downloading MongoDB "8.2.6": 0% (0mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 0.1% (0.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 0.1% (1.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 0.2% (1.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 0.3% (2.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 0.4% (2.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 0.5% (3.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 0.5% (3.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 0.5% (4.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 0.6% (5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 0.8% (5.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 0.8% (6.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 1.1% (8.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 1.8% (13.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 2.3% (17.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 2.4% (19mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 2.7% (21.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 2.9% (22.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 3% (23.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 3.2% (25mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 3.5% (27mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 3.7% (28.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 3.9% (30.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 4.2% (32.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 4.3% (33.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 4.5% (35.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 4.7% (36.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 4.8% (37.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 4.9% (38.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 5% (38.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 5% (39.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 5.1% (39.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 5.2% (40.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 5.4% (42.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 5.7% (44.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 5.8% (44.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 5.9% (45.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 6.1% (47.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 6.2% (48.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 6.3% (48.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 6.3% (49.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 6.5% (50.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 6.7% (52.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 7% (54.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 7% (54.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 7.2% (55.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 7.3% (56.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 7.4% (57.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 7.5% (58.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 7.6% (59.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 7.7% (59.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 7.7% (60.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 7.9% (61.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 8.1% (63.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 8.3% (64.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 8.5% (66.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 8.6% (67.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 8.7% (67.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 8.8% (68.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 9% (70.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 9.1% (71mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 9.2% (71.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 9.2% (71.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 9.3% (72.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 9.5% (73.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 9.6% (74.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 9.7% (75.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 9.7% (75.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 9.8% (76.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 9.9% (77.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 10% (78.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 10.1% (79.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 10.2% (80mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 10.4% (80.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 10.5% (81.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 10.6% (82.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 10.7% (83.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 10.8% (84.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 11% (85.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 11.2% (87.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 11.5% (90.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 11.6% (90.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 11.7% (91.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 11.9% (92.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 11.9% (93.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12% (93.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12% (93.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.1% (94.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.2% (95.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.3% (95.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.3% (95.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.3% (96.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.4% (96.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.4% (96.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.5% (97.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.5% (98mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.6% (98.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.7% (99.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.7% (99.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.7% (99.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 12.9% (100.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 13.1% (102.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 13.2% (103.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 13.3% (104mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 13.5% (105.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 13.9% (108.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 14.1% (110.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 14.3% (111.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 14.5% (113.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 14.8% (116mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 15.1% (117.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 15.3% (119.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 15.6% (121.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 15.8% (123.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 16% (124.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 16.2% (126.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 16.4% (128.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 16.7% (130.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 16.9% (132mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 17.4% (135.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 17.6% (137.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 18.1% (141.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 18.6% (145.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 18.9% (147.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 19.1% (149.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 19.6% (153mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 19.9% (155.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 20.4% (159.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 20.5% (160.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 21% (164.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 21.2% (165.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 21.4% (167mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 21.5% (168mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 21.6% (168.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 21.7% (169.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 21.8% (170.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 21.9% (170.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 22% (171.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 22.1% (172.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 22.2% (173.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 22.4% (174.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 22.5% (175.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 22.5% (175.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 22.6% (176.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 22.7% (177.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 22.8% (178mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 23% (179.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 23.1% (180.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 23.2% (181.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 23.4% (183mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 23.6% (184.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 23.7% (185.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 23.8% (185.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 23.8% (185.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 23.8% (186.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 24% (187.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 24.1% (188.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 24.2% (188.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 24.3% (189.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 24.5% (191.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 24.8% (193.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 24.9% (194.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 25% (195.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 25.2% (196.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 25.4% (198.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 25.6% (200.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 25.9% (201.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 25.9% (202.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 26% (203.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 26.2% (205mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 26.4% (206.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 26.7% (208.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 26.8% (209.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 27% (211.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 27.2% (212.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 27.5% (214.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 27.6% (215.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 27.8% (217.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 28% (218.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 28.1% (219.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 28.3% (220.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 28.4% (221.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 28.4% (221.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 28.5% (222.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 28.6% (223.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 28.7% (223.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 28.8% (224.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 28.9% (225.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 29% (226.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 29.2% (227.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 29.3% (228.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 29.3% (229.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 29.4% (229.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 29.4% (229.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 29.7% (231.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 29.8% (232.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 29.9% (233.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 30.1% (235.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 30.3% (236.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 30.4% (237.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 30.6% (239mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 30.8% (240.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 31% (241.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 31% (241.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 31.2% (243.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 31.4% (245.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 31.7% (247.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 31.8% (248.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 31.9% (249.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 32% (249.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 32.2% (251.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 32.4% (253.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 32.5% (253.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 32.6% (255mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 33% (257.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 33.2% (259.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 33.3% (260.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 33.4% (261.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 33.5% (261.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 33.6% (262.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 33.7% (262.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 33.8% (263.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 33.8% (264.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 33.9% (265.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 34.2% (267.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 34.6% (270.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 34.8% (272.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 35.1% (273.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 35.3% (275.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 35.5% (277.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 35.6% (277.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 35.7% (279mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 35.8% (279.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 35.9% (280.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 35.9% (280.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36% (281mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36% (281.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36.1% (281.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36.1% (282.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36.2% (282.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36.2% (282.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36.2% (282.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36.3% (283.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36.4% (284.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36.5% (285.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36.7% (286.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36.8% (287.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 36.9% (288.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 37.1% (289.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 37.3% (291.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 37.6% (293.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 37.8% (295.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 38.2% (298.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 38.5% (300.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 38.6% (301.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 38.7% (302.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 39% (304.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 39.1% (305.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 39.3% (306.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 39.4% (307.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 39.6% (309.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 39.9% (311.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 40.2% (314.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 40.4% (315.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 40.6% (316.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 40.7% (318mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 41% (319.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 41.1% (321mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 41.2% (322mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 41.4% (323.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 41.6% (324.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 41.7% (325.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 41.8% (326.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 42% (328.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 42.1% (328.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 42.2% (329.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 42.4% (331.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 42.5% (331.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 42.6% (332.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 42.8% (333.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 42.8% (334.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 42.9% (335.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 43.1% (337mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 43.6% (340.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 43.9% (343.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 44.1% (344.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 44.3% (346.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 44.4% (346.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 44.8% (349.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 45.2% (353.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 45.3% (353.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 45.3% (354.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 45.6% (356.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 46% (359.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 46% (359.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 46.3% (361.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 46.6% (363.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 46.7% (364.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 47% (367.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 47.4% (370.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 47.7% (372.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 48% (374.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 48.3% (377.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 48.6% (379.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 48.8% (381.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 48.9% (381.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 48.9% (382.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 49.1% (383.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 49.4% (386mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 49.6% (387.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 49.9% (389.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 50.3% (392.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 50.6% (395.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 50.9% (397.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 51.3% (400.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 51.6% (402.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 51.7% (404mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52% (405.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52.1% (407.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52.3% (408.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52.5% (410.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52.6% (411.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52.7% (411.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52.7% (411.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52.7% (412mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52.8% (412.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52.8% (412.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52.9% (412.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52.9% (413.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 52.9% (413.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 53% (414.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 53.1% (414.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 53.1% (414.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 53.1% (414.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 53.1% (414.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 53.2% (415.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 53.5% (418.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 53.8% (420.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 54.1% (422.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 54.2% (423.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 54.2% (423.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 54.3% (424.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 54.3% (424.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 54.8% (427.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 55.1% (430.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 55.4% (432.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 55.7% (434.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 56% (437.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 56.4% (440.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 56.8% (443.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 57% (445.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 57.2% (446.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 57.5% (449.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 58% (452.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 58.2% (455mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 58.8% (459.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 59.3% (463.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 59.6% (465.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 59.8% (467.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 60.1% (469.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 60.4% (471.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 60.5% (472.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 60.8% (475.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 61% (476.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 61.2% (478mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 61.3% (479.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 61.6% (481mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 61.6% (481.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 61.8% (482.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 61.9% (483.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 62% (484.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 62.1% (484.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 62.4% (487.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 62.5% (488.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 62.8% (490.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 62.9% (491.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 63% (492.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 63.2% (493.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 63.4% (495.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 63.7% (497.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 63.8% (498.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 63.9% (499.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 64.1% (500.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 64.2% (501.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 64.3% (502.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 64.5% (504mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 64.7% (505.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 64.8% (506.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 64.9% (506.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 65.2% (509.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 65.4% (511.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 65.7% (513.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 65.9% (515.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 66.2% (517.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 66.3% (518mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 66.6% (520mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 66.7% (521.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 67% (523.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 67.2% (524.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 67.4% (526.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 67.7% (528.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 68% (531.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 68.4% (534.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 69.1% (540mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 69.5% (542.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 69.8% (545.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 70% (546.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 70.3% (549.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 70.7% (552.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 71.1% (555.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 71.7% (560mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 72.1% (563.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 72.4% (565.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 72.4% (565.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 72.8% (568.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 73% (569.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 73.3% (572.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 73.4% (573.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 74.1% (578.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 74.3% (580.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 74.7% (583.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 74.9% (585.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 75.3% (588mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 75.9% (592.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 76.1% (594.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 76.3% (595.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 76.5% (597.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 77.3% (603.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 77.6% (606.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 78% (609.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 78.1% (610.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 78.4% (612.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 78.8% (615.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 79.2% (618.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 79.7% (622.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 80.1% (626mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 80.7% (630.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 81.2% (634.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 81.4% (635.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 81.7% (637.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 82.1% (641.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 82.5% (644.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 83% (648.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 83.4% (651.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 83.7% (654.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 84.3% (658.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 84.7% (661.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 85% (664.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 85.4% (666.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 85.5% (668mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 85.9% (671mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 86.2% (673.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 86.4% (674.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 86.8% (678mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 87.3% (682.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 87.8% (685.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 88.2% (689.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 88.6% (692.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 89% (695.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 89.1% (695.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 89.4% (698mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 89.9% (702.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 90.4% (705.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 90.9% (710mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 91.6% (715.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 92.2% (720.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 92.4% (721.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 93.2% (728.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 93.6% (731mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 93.8% (733mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 94.2% (735.4mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 94.6% (738.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 95% (742mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 95.4% (744.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 95.8% (748.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 96.3% (752.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 96.7% (755.5mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 97.2% (759.2mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 97.8% (763.7mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 98.2% (767.3mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 98.6% (769.9mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 99.1% (773.8mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 99.4% (776.6mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 100% (781.1mb / 781.1mb)[0G
+Downloading MongoDB "8.2.6": 100% (0mb / 0mb)[0G
+[2026-06-21 12:00:15.642 +0500] [31mERROR[39m (21160): [36mFailed to boot Routeshare API[39m
+    err: {
+      "type": "GenericMMSError",
+      "message": "Instance failed to start within 10000ms",
+      "stack":
+          Error: Instance failed to start within 10000ms
+              at Timeout.<anonymous> (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb-memory-server-core\src\util\MongoInstance.ts:383:21)
+              at listOnTimeout (node:internal/timers:605:17)
+              at process.processTimers (node:internal/timers:541:7)
+    }
+12:01:09 pm [tsx] change in ./src\lib\mongoose.ts Rerunning...
+c12:01:16 pm [tsx] change in ./src\models\message.model.ts Restarting...
+c12:01:19 pm [tsx] change in ./src\models\report.model.ts Restarting...
+c[2026-06-21 12:01:23.346 +0500] [33mWARN[39m (8876): [36mMongoDB connection failed, starting in-memory MongoDB for local development[39m
+    error: {
+      "message": "connect ECONNREFUSED 127.0.0.1:27017",
+      "errorLabelSet": {},
+      "reason": {
+        "type": "Unknown",
+        "servers": {
+          "127.0.0.1:27017": {
+            "address": "127.0.0.1:27017",
+            "type": "Unknown",
+            "hosts": [],
+            "passives": [],
+            "arbiters": [],
+            "tags": {},
+            "minWireVersion": 0,
+            "maxWireVersion": 0,
+            "roundTripTime": -1,
+            "minRoundTripTime": 0,
+            "lastUpdateTime": 217396652,
+            "lastWriteDate": 0,
+            "error": {
+              "errorLabelSet": {},
+              "beforeHandshake": false
+            },
+            "topologyVersion": null,
+            "setName": null,
+            "setVersion": null,
+            "electionId": null,
+            "logicalSessionTimeoutMinutes": null,
+            "maxMessageSizeBytes": null,
+            "maxWriteBatchSize": null,
+            "maxBsonObjectSize": null,
+            "primary": null,
+            "me": null,
+            "$clusterTime": null,
+            "iscryptd": false
+          }
+        },
+        "stale": false,
+        "compatible": true,
+        "heartbeatFrequencyMS": 10000,
+        "localThresholdMS": 15,
+        "setName": null,
+        "maxElectionId": null,
+        "maxSetVersion": null,
+        "commonWireVersion": 0,
+        "logicalSessionTimeoutMinutes": null
+      },
+      "cause": {
+        "type": "Unknown",
+        "servers": {
+          "127.0.0.1:27017": {
+            "address": "127.0.0.1:27017",
+            "type": "Unknown",
+            "hosts": [],
+            "passives": [],
+            "arbiters": [],
+            "tags": {},
+            "minWireVersion": 0,
+            "maxWireVersion": 0,
+            "roundTripTime": -1,
+            "minRoundTripTime": 0,
+            "lastUpdateTime": 217396652,
+            "lastWriteDate": 0,
+            "error": {
+              "errorLabelSet": {},
+              "beforeHandshake": false
+            },
+            "topologyVersion": null,
+            "setName": null,
+            "setVersion": null,
+            "electionId": null,
+            "logicalSessionTimeoutMinutes": null,
+            "maxMessageSizeBytes": null,
+            "maxWriteBatchSize": null,
+            "maxBsonObjectSize": null,
+            "primary": null,
+            "me": null,
+            "$clusterTime": null,
+            "iscryptd": false
+          }
+        },
+        "stale": false,
+        "compatible": true,
+        "heartbeatFrequencyMS": 10000,
+        "localThresholdMS": 15,
+        "setName": null,
+        "maxElectionId": null,
+        "maxSetVersion": null,
+        "commonWireVersion": 0,
+        "logicalSessionTimeoutMinutes": null
+      }
+    }
+[2026-06-21 12:01:23.352 +0500] [31mERROR[39m (8876): [36mMongoDB connection error[39m
+    err: {
+      "type": "MongoServerSelectionError",
+      "message": "connect ECONNREFUSED 127.0.0.1:27017: connect ECONNREFUSED 127.0.0.1:27017: connect ECONNREFUSED 127.0.0.1:27017",
+      "stack":
+          MongoServerSelectionError: connect ECONNREFUSED 127.0.0.1:27017
+              at Topology.selectServer (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\sdam\topology.ts:635:30)
+              at async Topology._connect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\sdam\topology.ts:467:22)
+              at async Topology.connect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\sdam\topology.ts:404:7)
+              at async topologyConnect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\mongo_client.ts:695:9)
+              at async MongoClient._connect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\mongo_client.ts:707:7)
+              at async MongoClient.connect (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\mongo_client.ts:619:7)
+              at async NativeConnection.createClient (E:\rootshare\frontend\routeshare\backend\node_modules\mongoose\lib\drivers\node-mongodb-native\connection.js:351:3)
+              at async NativeConnection.openUri (E:\rootshare\frontend\routeshare\backend\node_modules\mongoose\lib\connection.js:1098:5)
+              at async connectDatabase (E:\rootshare\frontend\routeshare\backend\src\lib\mongoose.ts:18:5)
+              at async bootstrap (E:\rootshare\frontend\routeshare\backend\src\server.ts:13:3)
+          caused by: MongoNetworkError: connect ECONNREFUSED 127.0.0.1:27017
+              at Socket.<anonymous> (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb\src\cmap\connect.ts:395:16)
+              at Object.onceWrapper (node:events:631:26)
+              at Socket.emit (node:events:509:28)
+              at emitErrorNT (node:internal/streams/destroy:170:8)
+              at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+              at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+          caused by: Error: connect ECONNREFUSED 127.0.0.1:27017
+              at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+      "errorLabelSet": {},
+      "reason": {
+        "type": "Unknown",
+        "servers": {
+          "127.0.0.1:27017": {
+            "address": "127.0.0.1:27017",
+            "type": "Unknown",
+            "hosts": [],
+            "passives": [],
+            "arbiters": [],
+            "tags": {},
+            "minWireVersion": 0,
+            "maxWireVersion": 0,
+            "roundTripTime": -1,
+            "minRoundTripTime": 0,
+            "lastUpdateTime": 217396652,
+            "lastWriteDate": 0,
+            "error": {
+              "errorLabelSet": {},
+              "beforeHandshake": false
+            },
+            "topologyVersion": null,
+            "setName": null,
+            "setVersion": null,
+            "electionId": null,
+            "logicalSessionTimeoutMinutes": null,
+            "maxMessageSizeBytes": null,
+            "maxWriteBatchSize": null,
+            "maxBsonObjectSize": null,
+            "primary": null,
+            "me": null,
+            "$clusterTime": null,
+            "iscryptd": false
+          }
+        },
+        "stale": false,
+        "compatible": true,
+        "heartbeatFrequencyMS": 10000,
+        "localThresholdMS": 15,
+        "setName": null,
+        "maxElectionId": null,
+        "maxSetVersion": null,
+        "commonWireVersion": 0,
+        "logicalSessionTimeoutMinutes": null
+      }
+    }
+[2026-06-21 12:01:24.154 +0500] [32mINFO[39m (8876): [36mIn-memory MongoDB connected[39m
+[2026-06-21 12:01:24.162 +0500] [32mINFO[39m (8876): [36mRouteshare API listening[39m
+    [35mport[39m: 4000
+[2026-06-21 12:01:55.604 +0500] [32mINFO[39m (8876): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 1,
+      "method": "GET",
+      "url": "/health",
+      "query": {},
+      "params": {},
+      "headers": {
+        "user-agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8655",
+        "host": "127.0.0.1:4000",
+        "connection": "Keep-Alive"
+      },
+      "remoteAddress": "::ffff:127.0.0.1",
+      "remotePort": 64409
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "200;w=900",
+        "ratelimit": "limit=200, remaining=199, reset=900",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "35",
+        "etag": "W/\"23-1mHaJAd0SEN/Sh6XA/MupjBTz5Q\""
+      }
+    }
+    [35mresponseTime[39m: 15
+[2026-06-21 12:14:11.445 +0500] [32mINFO[39m (8876): [36mrequest completed[39m
+    [35mreq[39m: {
+      "id": 2,
+      "method": "GET",
+      "url": "/health",
+      "query": {},
+      "params": {},
+      "headers": {
+        "user-agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.8655",
+        "host": "127.0.0.1:4000",
+        "connection": "Keep-Alive"
+      },
+      "remoteAddress": "::ffff:127.0.0.1",
+      "remotePort": 57753
+    }
+    [35mres[39m: {
+      "statusCode": 200,
+      "headers": {
+        "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "origin-agent-cluster": "?1",
+        "referrer-policy": "no-referrer",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "off",
+        "x-download-options": "noopen",
+        "x-frame-options": "SAMEORIGIN",
+        "x-permitted-cross-domain-policies": "none",
+        "x-xss-protection": "0",
+        "vary": "Origin",
+        "access-control-allow-credentials": "true",
+        "ratelimit-policy": "200;w=900",
+        "ratelimit": "limit=200, remaining=198, reset=165",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "36",
+        "etag": "W/\"24-x5Ao7BdEr2GfMZt6dL+6uX1eKQA\""
+      }
+    }
+    [35mresponseTime[39m: 30
+12:25:09 pm [tsx] change in ./src\config\env.ts Restarting...
+c

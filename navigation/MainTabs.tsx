@@ -1,6 +1,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import React from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PostTabBarButton } from '../components/PostTabBarButton';
 import { palette, spacing } from '../constants/theme';
@@ -16,6 +17,7 @@ const Tab = createBottomTabNavigator<MainTabParamList>();
 
 export const MainTabs = () => {
   const { unreadNotifications } = useApp();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tab.Navigator
@@ -27,8 +29,8 @@ export const MainTabs = () => {
         tabBarStyle: {
           backgroundColor: palette.surface,
           borderTopColor: palette.border,
-          height: 86,
-          paddingBottom: spacing.md,
+          height: 86 + insets.bottom,
+          paddingBottom: spacing.md + insets.bottom,
           paddingTop: spacing.md,
         },
         tabBarLabelStyle: {

@@ -1,47 +1,71 @@
-import type { CreateRideInput, PaginatedRides, SearchFilters } from '../types';
-import { insertRide, listRides } from './mockData';
+import { apiClient } from './client';
+import type { CreateRideInput, PaginatedRides, RidePost, SearchFilters } from '../types';
 
-const wait = (duration = 550) => new Promise((resolve) => setTimeout(resolve, duration));
+type RideEnvelope = {
+  ride: RidePost;
+};
 
-const matchesQuery = (source: string, query: string) =>
-  source.toLowerCase().includes(query.trim().toLowerCase());
+type RideListEnvelope = {
+  items: RidePost[];
+  hasMore: boolean;
+};
+
+const toRideList = (data: RideListEnvelope): PaginatedRides => ({
+  items: data.items,
+  hasMore: data.hasMore,
+});
+
+const toRideSearchParams = (filters: SearchFilters) => ({
+  from: filters.fromLocation.trim() || undefined,
+  to: filters.toLocation.trim() || undefined,
+  date: filters.date ? filters.date.toISOString() : undefined,
+});
+
+const toCreateRideBody = (payload: CreateRideInput) => ({
+  originLatitude: payload.originLatitude,
+  originLongitude: payload.originLongitude,
+  destinationLatitude: payload.destinationLatitude,
+  destinationLongitude: payload.destinationLongitude,
+  originAddress: payload.originAddress,
+  destinationAddress: payload.destinationAddress,
+  departureAt: payload.departureAt.toISOString(),
+  seatsAvailable: payload.seatsAvailable,
+  hasBootSpace: payload.hasBootSpace,
+  priceCents: typeof payload.price === 'number' ? Math.round(payload.price) : undefined,
+  notes: payload.notes,
+});
 
 export const ridesApi = {
-  getFeed: async (page = 1, pageSize = 4): Promise<PaginatedRides> => {
-    await wait();
-
-    const allRides = listRides();
-    const start = (page - 1) * pageSize;
-    const end = start + pageSize;
-
-    return {
-      items: allRides.slice(start, end),
-      hasMore: end < allRides.length,
-    };
-  },
-
-  search: async (filters: SearchFilters) => {
-    await wait(500);
-
-    const allRides = listRides();
-    return allRides.filter((ride) => {
-      const matchesFrom = filters.fromLocation ? matchesQuery(ride.fromLocation, filters.fromLocation) : true;
-      const matchesTo = filters.toLocation ? matchesQuery(ride.toLocation, filters.toLocation) : true;
-      const matchesDate = filters.date
-        ? new Date(ride.departureAt).toDateString() === filters.date.toDateString()
-        : true;
-
-      return matchesFrom && matchesTo && matchesDate;
+  getFeed: async (page = 1, pageSize = 20): Promise<PaginatedRides> => {
+    const { data } = await apiClient.get<RideListEnvelope>('/rides', {
+      params: { page, pageSize },
     });
+    return toRideList(data);
   },
 
-  createRide: async (userId: string, payload: CreateRideInput) => {
-    await wait(650);
-    return insertRide(userId, payload);
+  search: async (filters: SearchFilters): Promise<RidePost[]> => {
+    const { data } = await apiClient.get<RideListEnvelope>('/rides/search', {
+      params: toRideSearchParams(filters),
+    });
+    return data.items;
   },
 
-  getMyRides: async (userId: string) => {
-    await wait(400);
-    return listRides().filter((ride) => ride.author.id === userId);
+  createRide: async (_userId: string, payload: CreateRideInput) => {
+    const { data } = await apiClient.post<RideEnvelope>('/rides', toCreateRideBody(payload));
+    return data.ride;
+  },
+
+  getById: async (rideId: string) => {
+    const { data } = await apiClient.get<RideEnvelope>(`/rides/${rideId}`);
+    return data.ride;
+  },
+
+  getMyRides: async (_userId: string) => {
+    const { data } = await apiClient.get<RideListEnvelope>('/rides/mine');
+    return data.items;
+  },
+
+  deleteRide: async (rideId: string) => {
+    await apiClient.delete(`/rides/${rideId}`);
   },
 };

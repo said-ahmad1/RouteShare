@@ -1,0 +1,48 @@
+
+> routeshare@1.0.0 web
+> expo start --web --port 8082
+
+Starting project at E:\rootshare\frontend\routeshare
+Starting Metro Bundler
+Waiting on http://localhost:8082
+Logs for your project will appear below.
+Web node_modules\expo\AppEntry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+λ node_modules\expo-router\node\render.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 97.8% (1347/1362)
+λ node_modules\expo-router\node\render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 90.9% (672/705)
+λ Bundled 3608ms node_modules\expo-router\node\render.js (705 modules)
+Web Bundling failed 4489ms node_modules\expo\AppEntry.js (1375 modules)
+
+Metro error: Importing native-only module "react-native/Libraries/Utilities/codegenNativeCommands" on web from: node_modules\react-native-maps\lib\MapMarkerNativeComponent.js
+
+Import stack:
+
+ node_modules\react-native-maps\lib\MapMarkerNativeComponent.js
+ | import "react-native/Libraries/Utilities/codegenNativeCommands"
+           ^ Importing react-native internals is not supported on web.
+
+ node_modules\react-native-maps\lib\MapMarker.js
+ | import "./MapMarkerNativeComponent"
+
+ node_modules\react-native-maps\lib\index.js
+ | import "./MapMarker"
+
+ screens\main\RideDetailsScreen.tsx
+ | import "react-native-maps"
+
+ navigation\RootNavigator.tsx
+ | import "../screens/main/RideDetailsScreen"
+
+ App.tsx
+ | import "./navigation/RootNavigator"
+
+ node_modules\expo\AppEntry.js
+ | import "../../App"
+
+ 
+ | import "./node_modules/expo/AppEntry"
+
+
+
+Web Bundled 336ms node_modules\expo-router\_error.js (271 modules)
+ LOG  [web] Logs will appear in the browser console

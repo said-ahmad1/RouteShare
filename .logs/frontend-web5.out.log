@@ -1,0 +1,90 @@
+
+> routeshare@1.0.0 web
+> expo start --web --port 8082 --clear
+
+Starting project at E:\rootshare\frontend\routeshare
+Starting Metro Bundler
+warning: Bundler cache is empty, rebuilding (this may take a minute)
+Waiting on http://localhost:8082
+Logs for your project will appear below.
+Web node_modules\expo\AppEntry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+λ node_modules\expo-router\node\render.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web node_modules\expo\AppEntry.js ▓▓▓░░░░░░░░░░░░░ 20.7% ( 8/18)
+λ node_modules\expo-router\node\render.js ░░░░░░░░░░░░░░░░  5.0% ( 23/153)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.0% (17/32)
+λ node_modules\expo-router\node\render.js ▓░░░░░░░░░░░░░░░ 12.0% ( 82/237)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.0% (21/68)
+λ node_modules\expo-router\node\render.js ▓▓▓░░░░░░░░░░░░░ 23.2% (159/330)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.0% (29/82)
+λ node_modules\expo-router\node\render.js ▓▓▓▓▓▓▓░░░░░░░░░ 44.2% (304/464)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.0% ( 37/124)
+λ node_modules\expo-router\node\render.js ▓▓▓▓▓▓▓░░░░░░░░░ 44.2% (307/468)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.0% ( 46/134)
+λ node_modules\expo-router\node\render.js ▓▓▓▓▓▓▓░░░░░░░░░ 46.3% (326/481)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.0% ( 75/193)
+λ node_modules\expo-router\node\render.js ▓▓▓▓▓▓▓░░░░░░░░░ 46.3% (326/481)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.0% ( 92/211)
+λ node_modules\expo-router\node\render.js ▓▓▓▓▓▓▓▓░░░░░░░░ 52.2% (351/486)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.0% (114/234)
+λ node_modules\expo-router\node\render.js ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 73.1% (480/562)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.0% (394/643)
+λ node_modules\expo-router\node\render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░ 86.9% (593/636)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓▓▓▓░░░░░░ 66.6% (759/930)
+λ node_modules\expo-router\node\render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 92.3% (664/705)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 79.3% ( 930/1047)
+λ node_modules\expo-router\node\render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 92.3% (698/730)
+| 
+| 
+| #
+| # Fatal process out of memory: Zone
+| #
+| ----- Native stack trace -----
+| 
+|  1: 00007FF766236F4D node::MultiIsolatePlatform::DisposeIsolate+5341
+|  2: 00007FF76769DAC6 v8::base::FatalOOM+54
+|  3: 00007FF766F2F9F5 v8::Function::NewInstance+245
+|  4: 00007FF7668A9986 v8::SnapshotCreator::GetIsolate+56566
+|  5: 00007FF767B1F9BA v8::platform::DelayedTaskQueue::Terminate+1698954
+|  6: 00007FF767B1F0AB v8::platform::DelayedTaskQueue::Terminate+1696635
+|  7: 00007FF767B1E56D v8::platform::DelayedTaskQueue::Terminate+1693757
+|  8: 00007FF767B1E044 v8::platform::DelayedTaskQueue::Terminate+1692436
+|  9: 00007FF767B1D5D1 v8::platform::DelayedTaskQueue::Terminate+1689761
+| 10: 00007FF767B1D32F v8::platform::DelayedTaskQueue::Terminate+1689087
+| 11: 00007FF76792B0F6 v8::base::DiyFp::Multiply+414934
+| 12: 00007FF767929E10 v8::base::DiyFp::Multiply+410096
+| 13: 00007FF7676FDDAB v8::internal::compiler::CompilationDependencies::FieldTypeDependencyOffTheRecord+192907
+| 14: 00007FF7665A3256 DSA_get0_engine+658470
+| 15: 00007FF76659E993 DSA_get0_engine+639843
+| 16: 00007FF76659E279 DSA_get0_engine+638025
+| 17: 00007FF767710C5F v8::platform::DefaultJobHandle::UpdatePriority+591
+| 18: 00007FF766232E0E node::GetNodeReport+90430
+| 19: 00007FF766F84A36 uv_thread_detach+150
+| 20: 00007FF7681E5A73 v8::base::UnsignedDivisionByConstant<unsigned __int64>+2907235
+| 21: 00007FFACD35E957 BaseThreadInitThunk+23
+| 22: 00007FFACD967C1C RtlUserThreadStart+44
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 90.3% (1125/1215)
+λ node_modules\expo-router\node\render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 94.1% (714/736)
+λ Bundled 48515ms node_modules\expo-router\node\render.js (736 modules)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.1% (1319/1325)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (1325/1325)
+Web Bundled 54599ms node_modules\expo\AppEntry.js (1325 modules)
+λ Bundled 113ms node_modules\expo-router\node\render.js (1 module)
+Web node_modules\expo\AppEntry.js ▓▓▓▓░░░░░░░░░░░░ 27.6% (192/368)
+Web node_modules\expo\AppEntry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web Bundled 1073ms node_modules\expo\AppEntry.js (1 module)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓▓▓░░░░░░░ 56.5% (527/701)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 69.1% (675/812)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 78.9% ( 895/1027)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 88.8% (1131/1200)
+Web Bundled 28637ms node_modules\expo\AppEntry.js (1326 modules)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (1326/1326)
+ LOG  [web] Logs will appear in the browser console
+Web node_modules\expo\AppEntry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+λ Bundled 75ms node_modules\expo-router\node\render.js (1 module)
+Web Bundled 885ms node_modules\expo\AppEntry.js (1 module)
+Web node_modules\socket.io-client\build\esm\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web Bundled 621ms node_modules\socket.io-client\build\esm\index.js (29 modules)
+Web node_modules\expo\AppEntry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+λ Bundled 384ms node_modules\expo-router\node\render.js (1 module)
+Web node_modules\expo\AppEntry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web Bundled 3628ms node_modules\expo\AppEntry.js (1 module)

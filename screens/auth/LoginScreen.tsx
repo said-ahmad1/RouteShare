@@ -19,23 +19,34 @@ import type { RootStackParamList } from '../../navigation/types';
 
 type LoginScreenProps = NativeStackScreenProps<RootStackParamList, 'Login'>;
 
+const keyboardBehavior = Platform.OS === 'ios' ? 'padding' : 'height';
+
 export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   const { login } = useApp();
-  const [email, setEmail] = useState('sana@routeshare.app');
-  const [password, setPassword] = useState('password123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleLogin = async () => {
     try {
+      setErrorMessage('');
       setIsSubmitting(true);
+      if (!email.trim() || !password.trim()) {
+        setErrorMessage('Please enter both your email and password.');
+        return;
+      }
+
       await login({ email, password });
       navigation.reset({
         index: 0,
         routes: [{ name: 'MainTabs' }],
       });
     } catch (error) {
-      Alert.alert('Login failed', error instanceof Error ? error.message : 'Please try again.');
+      const message = error instanceof Error ? error.message : 'Please try again.';
+      setErrorMessage(message);
+      Alert.alert('Login failed', message);
     } finally {
       setIsSubmitting(false);
     }
@@ -43,13 +54,13 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
 
   return (
     <ScreenContainer>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
+      <KeyboardAvoidingView behavior={keyboardBehavior} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.hero}>
             <Text style={styles.kicker}>Welcome back</Text>
             <Text style={styles.title}>Pick up where your next shared ride left off.</Text>
             <Text style={styles.subtitle}>
-              Use the seeded demo account or create a new profile in a few seconds.
+              Log in with your account, or create a new profile in a few seconds.
             </Text>
           </View>
 
@@ -73,6 +84,8 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
               secureVisible={isPasswordVisible}
               value={password}
             />
+
+            {errorMessage ? <Text style={styles.error}>{errorMessage}</Text> : null}
 
             <ActionButton
               icon="log-in-outline"
@@ -122,6 +135,12 @@ const styles = StyleSheet.create({
     color: palette.textMuted,
     fontSize: typography.body,
     lineHeight: 23,
+  },
+  error: {
+    color: palette.danger,
+    fontSize: typography.caption,
+    fontWeight: '700',
+    lineHeight: 18,
   },
   form: {
     gap: spacing.lg,

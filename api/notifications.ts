@@ -1,24 +1,32 @@
-import { createNotification, listNotifications, markNotificationsAsRead } from './mockData';
+import { apiClient } from './client';
+import type { AppNotification } from '../types';
 
-const wait = (duration = 400) => new Promise((resolve) => setTimeout(resolve, duration));
+type NotificationsEnvelope = {
+  notifications: AppNotification[];
+  unreadCount: number;
+};
+
+type NotificationEnvelope = {
+  notification: AppNotification | null;
+};
 
 export const notificationsApi = {
-  list: async (userId: string) => {
-    await wait();
-    return listNotifications(userId);
+  list: async (): Promise<NotificationsEnvelope> => {
+    const { data } = await apiClient.get<NotificationsEnvelope>('/notifications');
+    return data;
   },
 
-  markAllRead: async (userId: string) => {
-    await wait(250);
-    return markNotificationsAsRead(userId);
+  markAllRead: async (): Promise<NotificationsEnvelope> => {
+    const { data } = await apiClient.patch<NotificationsEnvelope>('/notifications/read-all');
+    return data;
   },
 
-  createRidePublishedNotice: async (userId: string, fromLocation: string, toLocation: string) => {
-    await wait(150);
-    return createNotification(userId, {
-      title: 'Your ride is live',
-      body: `${fromLocation} to ${toLocation} is now visible in the feed.`,
-      type: 'ride',
-    });
+  markRead: async (notificationId: string): Promise<AppNotification | null> => {
+    const { data } = await apiClient.patch<NotificationEnvelope>(`/notifications/${notificationId}/read`);
+    return data.notification;
+  },
+
+  registerPushToken: async (payload: { token: string; platform: 'ios' | 'android' | 'web' | 'unknown' }) => {
+    await apiClient.post('/users/me/push-tokens', payload);
   },
 };

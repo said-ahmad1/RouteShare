@@ -10,7 +10,7 @@ type ScreenContainerProps = {
 };
 
 export const ScreenContainer = ({ children, style }: ScreenContainerProps) => (
-  <SafeAreaView edges={['top']} style={styles.safeArea}>
+  <SafeAreaView edges={['top', 'bottom', 'left', 'right']} style={styles.safeArea}>
     <View style={[styles.content, style]}>{children}</View>
   </SafeAreaView>
 );

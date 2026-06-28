@@ -1,7 +1,10 @@
 import type {
   AppNotification,
   ChatMessage,
+  ConversationParticipant,
+  ConversationSummary,
   CreateRideInput,
+  MessageAttachment,
   RidePost,
   UpdateProfileInput,
   User,
@@ -13,6 +16,70 @@ const minute = 60 * 1000;
 
 const createIso = (offsetMs: number) => new Date(now + offsetMs).toISOString();
 const nextId = () => Math.random().toString(36).slice(2, 10);
+
+const cityPoints: Record<string, { latitude: number; longitude: number; address: string }> = {
+  Lahore: { latitude: 31.5204, longitude: 74.3587, address: 'Lahore, Punjab' },
+  Islamabad: { latitude: 33.6844, longitude: 73.0479, address: 'Islamabad Capital Territory' },
+  Karachi: { latitude: 24.8607, longitude: 67.0011, address: 'Karachi, Sindh' },
+  Hyderabad: { latitude: 25.396, longitude: 68.3578, address: 'Hyderabad, Sindh' },
+  Rawalpindi: { latitude: 33.5651, longitude: 73.0169, address: 'Rawalpindi, Punjab' },
+  Murree: { latitude: 33.9062, longitude: 73.3903, address: 'Murree, Punjab' },
+  Faisalabad: { latitude: 31.4504, longitude: 73.135, address: 'Faisalabad, Punjab' },
+  Multan: { latitude: 30.1575, longitude: 71.5249, address: 'Multan, Punjab' },
+  Bahawalpur: { latitude: 29.3956, longitude: 71.6836, address: 'Bahawalpur, Punjab' },
+  Peshawar: { latitude: 34.0151, longitude: 71.5249, address: 'Peshawar, Khyber Pakhtunkhwa' },
+  Sialkot: { latitude: 32.4945, longitude: 74.5229, address: 'Sialkot, Punjab' },
+  Quetta: { latitude: 30.1798, longitude: 66.975, address: 'Quetta, Balochistan' },
+  Sukkur: { latitude: 27.7244, longitude: 68.8228, address: 'Sukkur, Sindh' },
+};
+
+const toRadians = (value: number) => (value * Math.PI) / 180;
+
+const estimateDistanceMeters = (
+  originLatitude: number,
+  originLongitude: number,
+  destinationLatitude: number,
+  destinationLongitude: number
+) => {
+  const earthRadiusMeters = 6371000;
+  const deltaLat = toRadians(destinationLatitude - originLatitude);
+  const deltaLng = toRadians(destinationLongitude - originLongitude);
+  const firstLat = toRadians(originLatitude);
+  const secondLat = toRadians(destinationLatitude);
+  const a =
+    Math.sin(deltaLat / 2) * Math.sin(deltaLat / 2) +
+    Math.cos(firstLat) * Math.cos(secondLat) * Math.sin(deltaLng / 2) * Math.sin(deltaLng / 2);
+
+  return Math.round(earthRadiusMeters * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+};
+
+const routeFieldsFor = (fromLocation: string, toLocation: string) => {
+  const origin = cityPoints[fromLocation] ?? cityPoints.Lahore;
+  const destination = cityPoints[toLocation] ?? cityPoints.Islamabad;
+  const distanceMeters = estimateDistanceMeters(
+    origin.latitude,
+    origin.longitude,
+    destination.latitude,
+    destination.longitude
+  );
+
+  return {
+    originLatitude: origin.latitude,
+    originLongitude: origin.longitude,
+    destinationLatitude: destination.latitude,
+    destinationLongitude: destination.longitude,
+    originAddress: origin.address,
+    destinationAddress: destination.address,
+    distanceMeters,
+    etaSeconds: Math.round(distanceMeters / 22.2),
+    navigationUrl: `https://www.google.com/maps/dir/?api=1&origin=${origin.latitude},${origin.longitude}&destination=${destination.latitude},${destination.longitude}`,
+  };
+};
+
+const enrichRide = (ride: RidePost): RidePost => ({
+  ...routeFieldsFor(ride.fromLocation, ride.toLocation),
+  ...ride,
+});
 
 const users: User[] = [
   {
@@ -188,30 +255,51 @@ const chats = new Map<string, ChatMessage[]>([
       {
         id: 'message-1',
         chatId: chatKey('user-1', 'user-2'),
+        conversationId: chatKey('user-1', 'user-2'),
         senderId: 'user-2',
         receiverId: 'user-1',
         text: 'Salam! Is your Karachi ride still available?',
+        status: 'read',
+        readAt: createIso(-50 * minute),
         sentAt: createIso(-52 * minute),
       },
       {
         id: 'message-2',
         chatId: chatKey('user-1', 'user-2'),
+        conversationId: chatKey('user-1', 'user-2'),
         senderId: 'user-1',
         receiverId: 'user-2',
         text: 'Yes, I still have two seats left.',
+        status: 'read',
+        readAt: createIso(-46 * minute),
         sentAt: createIso(-47 * minute),
       },
       {
         id: 'message-3',
         chatId: chatKey('user-1', 'user-2'),
+        conversationId: chatKey('user-1', 'user-2'),
         senderId: 'user-2',
         receiverId: 'user-1',
         text: 'Perfect. I might bring one backpack only.',
+        status: 'delivered',
         sentAt: createIso(-45 * minute),
       },
     ],
   ],
 ]);
+
+type BlockedUserRecord = { blockerId: string; blockedId: string; reason?: string; createdAt: string };
+type ReportRecord = {
+  id: string;
+  reporterId: string;
+  reportedUserId: string;
+  reason: string;
+  details?: string;
+  createdAt: string;
+};
+
+const blockedUsers: BlockedUserRecord[] = [];
+const reports: ReportRecord[] = [];
 
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
 
@@ -248,7 +336,16 @@ export const updateUser = (userId: string, payload: UpdateProfileInput) => {
 };
 
 export const listRides = () =>
-  clone([...rides].sort((first, second) => +new Date(second.postedAt) - +new Date(first.postedAt)));
+  clone(
+    [...rides]
+      .map(enrichRide)
+      .sort((first, second) => +new Date(second.postedAt) - +new Date(first.postedAt))
+  );
+
+export const findRideById = (rideId: string) => {
+  const ride = rides.find((currentRide) => currentRide.id === rideId);
+  return ride ? clone(enrichRide(ride)) : null;
+};
 
 export const insertRide = (authorId: string, payload: CreateRideInput) => {
   const author = findUserById(authorId);
@@ -256,9 +353,23 @@ export const insertRide = (authorId: string, payload: CreateRideInput) => {
     throw new Error('Unable to create ride without a valid user.');
   }
 
+  const routeFields = routeFieldsFor(payload.fromLocation, payload.toLocation);
+
   const ride: RidePost = {
     id: `ride-${nextId()}`,
     author,
+    ...routeFields,
+    originLatitude: payload.originLatitude ?? routeFields.originLatitude,
+    originLongitude: payload.originLongitude ?? routeFields.originLongitude,
+    destinationLatitude:
+      payload.destinationLatitude ?? routeFields.destinationLatitude,
+    destinationLongitude:
+      payload.destinationLongitude ?? routeFields.destinationLongitude,
+    originAddress: payload.originAddress ?? routeFields.originAddress,
+    destinationAddress: payload.destinationAddress ?? routeFields.destinationAddress,
+    distanceMeters: payload.distanceMeters ?? routeFields.distanceMeters,
+    etaSeconds: payload.etaSeconds ?? routeFields.etaSeconds,
+    navigationUrl: payload.navigationUrl ?? routeFields.navigationUrl,
     fromLocation: payload.fromLocation,
     toLocation: payload.toLocation,
     departureAt: payload.departureAt.toISOString(),
@@ -309,18 +420,117 @@ export const markNotificationsAsRead = (userId: string) => {
 export const listMessages = (firstUserId: string, secondUserId: string) =>
   clone(chats.get(chatKey(firstUserId, secondUserId)) ?? []);
 
+export const listMessagesByConversationId = (conversationId: string) =>
+  clone(chats.get(conversationId) ?? []);
+
+export const listConversationSummaries = (userId: string): ConversationSummary[] =>
+  clone(
+    [...chats.entries()]
+      .map<ConversationSummary | null>(([key, messages]) => {
+        const participantId = key
+          .split('::')
+          .find((currentParticipantId) => currentParticipantId !== userId);
+        const participant = participantId ? findUserById(participantId) : undefined;
+        const currentUser = findUserById(userId);
+
+        if (!participant || !currentUser) {
+          return null;
+        }
+
+        const sortedMessages = [...messages].sort(
+          (first, second) => +new Date(first.sentAt) - +new Date(second.sentAt)
+        );
+        const lastMessage = sortedMessages.at(-1) ?? null;
+        const unreadCount = sortedMessages.filter(
+          (message) => message.receiverId === userId && !message.readAt
+        ).length;
+
+        const currentParticipant: ConversationParticipant = {
+          user: currentUser,
+          lastReadAt: new Date().toISOString(),
+        };
+        const otherParticipant: ConversationParticipant = {
+          user: participant,
+          lastReadAt: lastMessage?.readAt,
+        };
+
+        return {
+          id: key,
+          participant,
+          participants: [currentParticipant, otherParticipant],
+          rideId: null,
+          bookingId: null,
+          type: participant.role === 'ADMIN' ? 'admin' : 'direct',
+          lastMessage,
+          unreadCount,
+          updatedAt: lastMessage?.sentAt ?? new Date(0).toISOString(),
+        };
+      })
+      .filter((summary): summary is ConversationSummary => summary !== null)
+      .sort((first, second) => +new Date(second.updatedAt) - +new Date(first.updatedAt))
+  );
+
+export const markConversationRead = (userId: string, participantId: string) => {
+  const key = chatKey(userId, participantId);
+  const messages = chats.get(key) ?? [];
+  const readAt = new Date().toISOString();
+
+  messages.forEach((message) => {
+    if (message.receiverId === userId && !message.readAt) {
+      message.readAt = readAt;
+      message.status = 'read';
+    }
+  });
+
+  chats.set(key, messages);
+  return listMessages(userId, participantId);
+};
+
+export const markConversationReadByConversationId = (userId: string, conversationId: string) => {
+  const messages = chats.get(conversationId) ?? [];
+  const readAt = new Date().toISOString();
+
+  messages.forEach((message) => {
+    if (message.receiverId === userId && !message.readAt) {
+      message.readAt = readAt;
+      message.status = 'read';
+    }
+  });
+
+  chats.set(conversationId, messages);
+  return listMessagesByConversationId(conversationId);
+};
+
 export const createMessage = (
   senderId: string,
   receiverId: string,
-  text: string
+  text: string,
+  attachments: MessageAttachment[] = [],
+  conversationId?: string
 ) => {
-  const key = chatKey(senderId, receiverId);
+  const blocked = blockedUsers.find(
+    (block) =>
+      (block.blockerId === senderId && block.blockedId === receiverId) ||
+      (block.blockerId === receiverId && block.blockedId === senderId)
+  );
+
+  if (blocked) {
+    throw new Error('Messages are blocked between these users.');
+  }
+
+  const key = conversationId ?? chatKey(senderId, receiverId);
+  const nextReceiverId = conversationId
+    ? (conversationId.split('::').find((participantId) => participantId !== senderId) ?? receiverId)
+    : receiverId;
   const nextMessage: ChatMessage = {
     id: `message-${nextId()}`,
     chatId: key,
+    conversationId: key,
     senderId,
-    receiverId,
+    receiverId: nextReceiverId,
     text,
+    attachments,
+    status: 'delivered',
     sentAt: new Date().toISOString(),
   };
 
@@ -329,4 +539,43 @@ export const createMessage = (
   chats.set(key, previousMessages);
 
   return clone(nextMessage);
+};
+
+export const blockUser = (blockerId: string, blockedId: string, reason?: string) => {
+  const existing = blockedUsers.find(
+    (block) => block.blockerId === blockerId && block.blockedId === blockedId
+  );
+
+  if (existing) {
+    existing.reason = reason;
+    return clone(existing);
+  }
+
+  const block = {
+    blockerId,
+    blockedId,
+    reason,
+    createdAt: new Date().toISOString(),
+  };
+  blockedUsers.push(block);
+  return clone(block);
+};
+
+export const reportUser = (
+  reporterId: string,
+  reportedUserId: string,
+  reason: string,
+  details?: string
+) => {
+  const report = {
+    id: `report-${nextId()}`,
+    reporterId,
+    reportedUserId,
+    reason,
+    details,
+    createdAt: new Date().toISOString(),
+  };
+
+  reports.unshift(report);
+  return clone(report);
 };

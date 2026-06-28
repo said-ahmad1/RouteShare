@@ -1,0 +1,47 @@
+
+> routeshare@1.0.0 web
+> expo start --web --port 8082
+
+Starting project at E:\rootshare\frontend\routeshare
+Starting Metro Bundler
+Waiting on http://localhost:8082
+Logs for your project will appear below.
+Web node_modules\expo\AppEntry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+λ node_modules\expo-router\node\render.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web node_modules\expo\AppEntry.js ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 73.6% (730/875)
+λ node_modules\expo-router\node\render.js ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░ 83.9% (576/629)
+λ Bundled 4954ms node_modules\expo-router\node\render.js (629 modules)
+Web Bundling failed 5915ms node_modules\expo\AppEntry.js (1317 modules)
+
+Metro error: Unable to resolve module react-native-maps from E:\rootshare\frontend\routeshare\screens\main\RideDetailsScreen.tsx: react-native-maps could not be found within the project or in these directories:
+  node_modules
+[0m [90m 4 |[39m [36mimport[39m [33mReact[39m[33m,[39m { useEffect[33m,[39m useState } [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { [33mActivityIndicator[39m[33m,[39m [33mPressable[39m[33m,[39m [33mScrollView[39m[33m,[39m [33mStyleSheet[39m[33m,[39m [33mText[39m[33m,[39m [33mView[39m } [36mfrom[39m [32m'react-native'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mMapView[39m[33m,[39m { [33mMarker[39m[33m,[39m [33mPolyline[39m[33m,[39m [33mPROVIDER_GOOGLE[39m } [36mfrom[39m [32m'react-native-maps'[39m[33m;[39m
+ [90m   |[39m                                                             [31m[1m^[22m[39m
+ [90m 7 |[39m
+ [90m 8 |[39m [36mimport[39m { [33mActionButton[39m } [36mfrom[39m [32m'../../components/ActionButton'[39m[33m;[39m
+ [90m 9 |[39m [36mimport[39m { [33mAvatar[39m } [36mfrom[39m [32m'../../components/Avatar'[39m[33m;[39m[0m
+
+Import stack:
+
+ screens\main\RideDetailsScreen.tsx
+ | import "react-native-maps"
+
+ navigation\RootNavigator.tsx
+ | import "../screens/main/RideDetailsScreen"
+
+ App.tsx
+ | import "./navigation/RootNavigator"
+
+ node_modules\expo\AppEntry.js
+ | import "../../App"
+
+ 
+ | import "./node_modules/expo/AppEntry"
+
+
+Call Stack
+  <unknown> (screens\main\RideDetailsScreen.tsx)
+Web Bundled 338ms node_modules\expo-router\_error.js (285 modules)
+ LOG  [web] Logs will appear in the browser console

@@ -1,0 +1,75 @@
+node:events:487
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::4000
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at Server.listen (node:net:2170:7)
+    at bootstrap (E:\rootshare\frontend\routeshare\backend\src\server.ts:27:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:2044:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 4000
+}
+
+Node.js v24.15.0
+fatal error: out of memory allocating heap arena map
+
+runtime stack:
+runtime.throw({0x7ff6b8716fbf?, 0x8b8f9ff580?})
+	runtime/panic.go:1229 +0x4d fp=0x8b8f9ff4f8 sp=0x8b8f9ff4c8 pc=0x7ff6b80e3d8d
+runtime.(*mheap).sysAlloc(0x7ff6b8b5d980, 0x7ffacacf0225?, 0x7ff6b8b6dd80, 0x7ff6b8b6dda8)
+	runtime/malloc.go:866 +0x378 fp=0x8b8f9ff5d0 sp=0x8b8f9ff4f8 pc=0x7ff6b807d7d8
+runtime.(*mheap).grow(0x7ff6b8b5d980, 0x2000?)
+	runtime/mheap.go:1574 +0x7d fp=0x8b8f9ff658 sp=0x8b8f9ff5d0 pc=0x7ff6b809aadd
+runtime.(*mheap).allocSpan(0x7ff6b8b5d980, 0x1, 0x0, 0x24)
+	runtime/mheap.go:1299 +0x1b3 fp=0x8b8f9ff708 sp=0x8b8f9ff658 pc=0x7ff6b809a2b3
+runtime.(*mheap).alloc.func1()
+	runtime/mheap.go:1017 +0x5c fp=0x8b8f9ff750 sp=0x8b8f9ff708 pc=0x7ff6b8099d5c
+runtime.(*mheap).alloc(0x7ff6b80eb26e?, 0x8b8f9ff7b0?, 0x0?)
+	runtime/mheap.go:1011 +0x57 fp=0x8b8f9ff798 sp=0x8b8f9ff750 pc=0x7ff6b8099cb7
+runtime.(*mcentral).grow(0x7ff6b8b54ba0?)
+	runtime/mcentral.go:253 +0x36 fp=0x8b8f9ff7c8 sp=0x8b8f9ff798 pc=0x7ff6b8082376
+runtime.(*mcentral).cacheSpan(0x7ff6b8b6f918)
+	runtime/mcentral.go:171 +0x454 fp=0x8b8f9ff840 sp=0x8b8f9ff7c8 pc=0x7ff6b80821f4
+runtime.(*mcache).refill(0x268230c0108, 0x80?)
+	runtime/mcache.go:205 +0x16b fp=0x8b8f9ff880 sp=0x8b8f9ff840 pc=0x7ff6b80817cb
+runtime.(*mcache).nextFree(0x268230c0108, 0x24)
+	runtime/malloc.go:1006 +0x7e fp=0x8b8f9ff8b8 sp=0x8b8f9ff880 pc=0x7ff6b807dcde
+runtime.mallocgcSmallScanNoHeader(0x100, 0x7ff6b865caa0)
+	runtime/malloc.go:1529 +0x145 fp=0x8b8f9ff918 sp=0x8b8f9ff8b8 pc=0x7ff6b807e585
+runtime.mallocgc(0x100, 0x7ff6b865caa0, 0x1)
+	runtime/malloc.go:1150 +0xa5 fp=0x8b8f9ff948 sp=0x8b8f9ff918 pc=0x7ff6b80e1bc5
+runtime.newobject(0x7ff6b8087677?)
+	runtime/malloc.go:2157 +0x25 fp=0x8b8f9ff970 sp=0x8b8f9ff948 pc=0x7ff6b807f0a5
+internal/cpu.doinit()
+	internal/cpu/cpu_x86.go:72 +0x1e fp=0x8b8f9ff9d8 sp=0x8b8f9ff970 pc=0x7ff6b806209e
+internal/cpu.Initialize({0x0, 0x0})
+	internal/cpu/cpu.go:181 +0x1d fp=0x8b8f9ff9f8 sp=0x8b8f9ff9d8 pc=0x7ff6b8061b3d
+runtime.cpuinit(...)
+	runtime/proc.go:761
+runtime.schedinit()
+	runtime/proc.go:878 +0xfa fp=0x8b8f9ffa50 sp=0x8b8f9ff9f8 pc=0x7ff6b80afe1a
+runtime.rt0_go()
+	runtime/asm_amd64.s:373 +0x143 fp=0x8b8f9ffa58 sp=0x8b8f9ffa50 pc=0x7ff6b80e97c3
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: The service was stopped
+    at E:\rootshare\frontend\routeshare\backend\node_modules\esbuild\lib\main.js:999:38
+    at responseCallbacks.<computed> (E:\rootshare\frontend\routeshare\backend\node_modules\esbuild\lib\main.js:884:9)
+    at Socket.afterClose (E:\rootshare\frontend\routeshare\backend\node_modules\esbuild\lib\main.js:875:28)
+    at Socket.emit (node:events:521:24)
+    at endReadableNT (node:internal/streams/readable:1729:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  name: 'TransformError'
+}
+
+Node.js v24.15.0

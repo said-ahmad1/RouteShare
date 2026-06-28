@@ -22,6 +22,9 @@ import type { RootStackParamList } from '../../navigation/types';
 
 type RegisterScreenProps = NativeStackScreenProps<RootStackParamList, 'Register'>;
 
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const keyboardBehavior = Platform.OS === 'ios' ? 'padding' : 'height';
+
 export const RegisterScreen = ({ navigation }: RegisterScreenProps) => {
   const { register } = useApp();
   const [fullName, setFullName] = useState('');
@@ -52,8 +55,26 @@ export const RegisterScreen = ({ navigation }: RegisterScreenProps) => {
   };
 
   const handleRegister = async () => {
-    if (!fullName.trim() || !email.trim() || !password.trim()) {
+    const trimmedName = fullName.trim();
+    const trimmedEmail = email.trim();
+
+    if (!trimmedName || !trimmedEmail || !password.trim()) {
       Alert.alert('Missing details', 'Please fill in your name, email, and password.');
+      return;
+    }
+
+    if (trimmedName.length < 2) {
+      Alert.alert('Name too short', 'Please enter at least 2 characters for your name.');
+      return;
+    }
+
+    if (!emailPattern.test(trimmedEmail)) {
+      Alert.alert('Invalid email', 'Please enter a valid email address.');
+      return;
+    }
+
+    if (password.length < 8) {
+      Alert.alert('Password too short', 'Password must be at least 8 characters.');
       return;
     }
 
@@ -65,9 +86,10 @@ export const RegisterScreen = ({ navigation }: RegisterScreenProps) => {
     try {
       setIsSubmitting(true);
       await register({
-        fullName: fullName.trim(),
-        email: email.trim(),
+        fullName: trimmedName,
+        email: trimmedEmail,
         password,
+        confirmPassword,
         photoUri,
       });
       navigation.reset({
@@ -83,7 +105,7 @@ export const RegisterScreen = ({ navigation }: RegisterScreenProps) => {
 
   return (
     <ScreenContainer>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
+      <KeyboardAvoidingView behavior={keyboardBehavior} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.hero}>
             <Text style={styles.kicker}>Create your account</Text>

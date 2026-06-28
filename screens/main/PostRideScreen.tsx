@@ -1,5 +1,6 @@
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import * as Linking from 'expo-linking';
 import React, { useState } from 'react';
 import {
   Alert,
@@ -15,19 +16,24 @@ import {
 import { ActionButton } from '../../components/ActionButton';
 import { DateTimeField } from '../../components/DateTimeField';
 import { FormInput } from '../../components/FormInput';
+import { LocationSearchField } from '../../components/LocationSearchField';
 import { ScreenContainer } from '../../components/ScreenContainer';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { ToggleChipGroup } from '../../components/ToggleChipGroup';
 import { palette, radius, spacing, typography } from '../../constants/theme';
 import { useApp } from '../../context/AppContext';
+import type { LocationSelection } from '../../types';
 import type { MainTabParamList } from '../../navigation/types';
+import { mapsApi } from '../../api/maps';
 
 type PostRideScreenProps = BottomTabScreenProps<MainTabParamList, 'PostRide'>;
 
+const keyboardBehavior = Platform.OS === 'ios' ? 'padding' : 'height';
+
 export const PostRideScreen = ({ navigation }: PostRideScreenProps) => {
   const { createRide } = useApp();
-  const [fromLocation, setFromLocation] = useState('');
-  const [toLocation, setToLocation] = useState('');
+  const [fromLocation, setFromLocation] = useState<LocationSelection>({ text: '' });
+  const [toLocation, setToLocation] = useState<LocationSelection>({ text: '' });
   const [rideDate, setRideDate] = useState(new Date(Date.now() + 24 * 60 * 60 * 1000));
   const [rideTime, setRideTime] = useState(new Date());
   const [seatsAvailable, setSeatsAvailable] = useState(2);
@@ -46,8 +52,41 @@ export const PostRideScreen = ({ navigation }: PostRideScreenProps) => {
     });
   };
 
+  const openGoogleMapsSearch = async (query: string) => {
+    const normalizedQuery = query.trim();
+    const mapsUrl = normalizedQuery
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(normalizedQuery)}`
+      : 'https://www.google.com/maps/search/?api=1';
+
+    try {
+      await Linking.openURL(mapsUrl);
+    } catch {
+      Alert.alert('Unable to open Google Maps', 'Please try again.');
+    }
+  };
+
+  const resolveSelection = async (location: LocationSelection) => {
+    if (typeof location.latitude === 'number' && typeof location.longitude === 'number') {
+      return location;
+    }
+
+    const trimmedLocation = location.text.trim();
+    if (!trimmedLocation) {
+      throw new Error('Please add both a starting city and a destination.');
+    }
+
+    const resolvedLocation = await mapsApi.resolveLocation({ query: trimmedLocation });
+    return {
+      text: resolvedLocation.label,
+      latitude: resolvedLocation.latitude,
+      longitude: resolvedLocation.longitude,
+      placeId: resolvedLocation.placeId,
+      source: location.source ?? 'manual',
+    } satisfies LocationSelection;
+  };
+
   const handleSubmit = async () => {
-    if (!fromLocation.trim() || !toLocation.trim()) {
+    if (!fromLocation.text.trim() || !toLocation.text.trim()) {
       Alert.alert('Missing route', 'Please add both a starting city and a destination.');
       return;
     }
@@ -55,21 +94,59 @@ export const PostRideScreen = ({ navigation }: PostRideScreenProps) => {
     const departureAt = new Date(rideDate);
     departureAt.setHours(rideTime.getHours(), rideTime.getMinutes(), 0, 0);
 
+    if (departureAt <= new Date()) {
+      Alert.alert('Invalid departure time', 'Please choose a future date and time.');
+      return;
+    }
+
+    const priceValue = price.trim() ? Number(price) : null;
+    if (priceValue !== null && (!Number.isFinite(priceValue) || priceValue < 0)) {
+      Alert.alert('Invalid price', 'Please enter a valid non-negative price.');
+      return;
+    }
+
     try {
       setIsSubmitting(true);
+      let origin = fromLocation;
+      let destination = toLocation;
+
+      try {
+        [origin, destination] = await Promise.all([resolveSelection(fromLocation), resolveSelection(toLocation)]);
+      } catch {
+        const routeHints = await mapsApi.routeHints(fromLocation.text.trim(), toLocation.text.trim());
+        origin = {
+          text: routeHints.originAddress ?? fromLocation.text.trim(),
+          latitude: routeHints.originLatitude,
+          longitude: routeHints.originLongitude,
+          source: fromLocation.source ?? 'manual',
+        };
+        destination = {
+          text: routeHints.destinationAddress ?? toLocation.text.trim(),
+          latitude: routeHints.destinationLatitude,
+          longitude: routeHints.destinationLongitude,
+          source: toLocation.source ?? 'manual',
+        };
+      }
+
       await createRide({
-        fromLocation: fromLocation.trim(),
-        toLocation: toLocation.trim(),
+        fromLocation: origin.text.trim(),
+        toLocation: destination.text.trim(),
+        originLatitude: origin.latitude,
+        originLongitude: origin.longitude,
+        destinationLatitude: destination.latitude,
+        destinationLongitude: destination.longitude,
+        originAddress: origin.text.trim(),
+        destinationAddress: destination.text.trim(),
         departureAt,
         seatsAvailable,
         hasBootSpace: hasBootSpace === 'yes',
-        price: price.trim() ? Number(price) : null,
+        price: priceValue,
         notes: notes.trim() || undefined,
       });
 
       Alert.alert('Ride posted', 'Your ride is now visible in the feed.');
-      setFromLocation('');
-      setToLocation('');
+      setFromLocation({ text: '' });
+      setToLocation({ text: '' });
       setRideDate(new Date(Date.now() + 24 * 60 * 60 * 1000));
       setRideTime(new Date());
       setSeatsAvailable(2);
@@ -86,7 +163,7 @@ export const PostRideScreen = ({ navigation }: PostRideScreenProps) => {
 
   return (
     <ScreenContainer>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
+      <KeyboardAvoidingView behavior={keyboardBehavior} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <ScreenHeader
             subtitle="Share the route, seats, and a few quick notes so people can reach out with confidence."
@@ -94,17 +171,23 @@ export const PostRideScreen = ({ navigation }: PostRideScreenProps) => {
           />
 
           <View style={styles.form}>
-            <FormInput
+            <LocationSearchField
               icon="location-outline"
+              iconAccessibilityLabel="Open Google Maps for from location"
+              helperText="Pick a city, landmark, or press the location button."
               label="From location"
-              onChangeText={setFromLocation}
+              onChange={setFromLocation}
+              onIconPress={() => void openGoogleMapsSearch(fromLocation.text)}
               placeholder="Where are you leaving from?"
               value={fromLocation}
             />
-            <FormInput
+            <LocationSearchField
               icon="flag-outline"
+              iconAccessibilityLabel="Open Google Maps for to location"
+              helperText="Type a famous place, area, or city in Pakistan."
               label="To location"
-              onChangeText={setToLocation}
+              onChange={setToLocation}
+              onIconPress={() => void openGoogleMapsSearch(toLocation.text)}
               placeholder="Where are you heading?"
               value={toLocation}
             />

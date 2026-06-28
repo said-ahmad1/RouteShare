@@ -4,11 +4,14 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import {
   Alert,
+  KeyboardAvoidingView,
   Modal,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
+  Platform,
+  useWindowDimensions,
   View,
 } from 'react-native';
 
@@ -21,17 +24,24 @@ import { ScreenContainer } from '../../components/ScreenContainer';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { palette, radius, spacing, typography } from '../../constants/theme';
 import { useApp } from '../../context/AppContext';
-import type { MainTabParamList } from '../../navigation/types';
+import type { RidePost } from '../../types';
+import type { NavigationProp } from '@react-navigation/native';
+import type { MainTabParamList, RootStackParamList } from '../../navigation/types';
 
 type ProfileScreenProps = BottomTabScreenProps<MainTabParamList, 'Profile'>;
 
+const keyboardBehavior = Platform.OS === 'ios' ? 'padding' : 'height';
+
 export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
-  const { currentUser, myRides, logout, updateProfile } = useApp();
+  const { currentUser, myRides, logout, updateProfile, deleteRide } = useApp();
+  const { width } = useWindowDimensions();
+  const isCompact = width < 380;
   const [isEditVisible, setIsEditVisible] = useState(false);
   const [fullName, setFullName] = useState(currentUser?.fullName ?? '');
   const [email, setEmail] = useState(currentUser?.email ?? '');
   const [isSaving, setIsSaving] = useState(false);
   const [isUpdatingPhoto, setIsUpdatingPhoto] = useState(false);
+  const [deletingRideId, setDeletingRideId] = useState<string | null>(null);
 
   if (!currentUser) {
     return (
@@ -49,6 +59,35 @@ export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
     setFullName(currentUser.fullName);
     setEmail(currentUser.email);
     setIsEditVisible(true);
+  };
+
+  const openRideDetails = (ride: RidePost) => {
+    (navigation.getParent() as NavigationProp<RootStackParamList> | undefined)?.navigate('RideDetails', {
+      rideId: ride.id,
+      ride,
+    });
+  };
+
+  const handleDeleteRide = (ride: RidePost) => {
+    Alert.alert('Delete post', 'This ride will be removed from the feed.', [
+      { style: 'cancel', text: 'Cancel' },
+      {
+        style: 'destructive',
+        text: 'Delete',
+        onPress: () => {
+          void (async () => {
+            try {
+              setDeletingRideId(ride.id);
+              await deleteRide(ride.id);
+            } catch (error) {
+              Alert.alert('Unable to delete post', error instanceof Error ? error.message : 'Please try again.');
+            } finally {
+              setDeletingRideId((currentValue) => (currentValue === ride.id ? null : currentValue));
+            }
+          })();
+        },
+      },
+    ]);
   };
 
   const handlePhotoChange = async () => {
@@ -107,7 +146,7 @@ export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
         onPress: () => {
           void (async () => {
             await logout();
-            navigation.getParent()?.reset({
+            (navigation.getParent() as NavigationProp<RootStackParamList> | undefined)?.reset({
               index: 0,
               routes: [{ name: 'Login' }],
             });
@@ -140,15 +179,23 @@ export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
           <Text style={styles.name}>{currentUser.fullName}</Text>
           <Text style={styles.email}>{currentUser.email}</Text>
 
-          <View style={styles.actions}>
+          <View style={[styles.actions, isCompact && styles.actionsStack]}>
             <ActionButton
               compact
               icon="create-outline"
               onPress={openEditModal}
               title="Edit profile"
               variant="secondary"
+              style={isCompact ? styles.actionFullWidth : styles.actionGrow}
             />
-            <ActionButton compact icon="log-out-outline" onPress={handleLogout} title="Logout" variant="danger" />
+            <ActionButton
+              compact
+              icon="log-out-outline"
+              onPress={handleLogout}
+              title="Logout"
+              variant="danger"
+              style={isCompact ? styles.actionFullWidth : styles.actionGrow}
+            />
           </View>
         </View>
 
@@ -158,7 +205,25 @@ export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
         </View>
 
         {myRides.length ? (
-          myRides.map((ride) => <RideCard key={ride.id} ride={ride} showMessageButton={false} />)
+          myRides.map((ride) => (
+            <View key={ride.id} style={styles.rideItem}>
+              <RideCard
+                onPress={() => openRideDetails(ride)}
+                ride={ride}
+                showMessageButton={false}
+                style={styles.profileRideCard}
+              />
+              <ActionButton
+                compact
+                icon="trash-outline"
+                loading={deletingRideId === ride.id}
+                onPress={() => handleDeleteRide(ride)}
+                title="Delete post"
+                variant="danger"
+                style={styles.deleteButton}
+              />
+            </View>
+          ))
         ) : (
           <EmptyState
             description="Once you publish a ride, it will show up here."
@@ -174,39 +239,41 @@ export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
         transparent
         visible={isEditVisible}>
         <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Edit profile</Text>
-            <View style={styles.modalForm}>
-              <FormInput
-                icon="person-outline"
-                label="Full name"
-                onChangeText={setFullName}
-                placeholder="Your full name"
-                value={fullName}
+          <KeyboardAvoidingView behavior={keyboardBehavior} style={styles.modalKeyboardWrap}>
+            <View style={styles.modalCard}>
+              <Text style={styles.modalTitle}>Edit profile</Text>
+              <View style={styles.modalForm}>
+                <FormInput
+                  icon="person-outline"
+                  label="Full name"
+                  onChangeText={setFullName}
+                  placeholder="Your full name"
+                  value={fullName}
+                />
+                <FormInput
+                  autoCapitalize="none"
+                  icon="mail-outline"
+                  keyboardType="email-address"
+                  label="Email"
+                  onChangeText={setEmail}
+                  placeholder="you@example.com"
+                  value={email}
+                />
+              </View>
+              <ActionButton
+                icon="save-outline"
+                loading={isSaving}
+                onPress={handleSaveProfile}
+                title="Save changes"
               />
-              <FormInput
-                autoCapitalize="none"
-                icon="mail-outline"
-                keyboardType="email-address"
-                label="Email"
-                onChangeText={setEmail}
-                placeholder="you@example.com"
-                value={email}
+              <ActionButton
+                icon="close-outline"
+                onPress={() => setIsEditVisible(false)}
+                title="Cancel"
+                variant="ghost"
               />
             </View>
-            <ActionButton
-              icon="save-outline"
-              loading={isSaving}
-              onPress={handleSaveProfile}
-              title="Save changes"
-            />
-            <ActionButton
-              icon="close-outline"
-              onPress={() => setIsEditVisible(false)}
-              title="Cancel"
-              variant="ghost"
-            />
-          </View>
+          </KeyboardAvoidingView>
         </View>
       </Modal>
     </ScreenContainer>
@@ -254,6 +321,16 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     marginTop: spacing.md,
   },
+  actionsStack: {
+    flexDirection: 'column',
+    width: '100%',
+  },
+  actionGrow: {
+    flex: 1,
+  },
+  actionFullWidth: {
+    width: '100%',
+  },
   sectionHeader: {
     alignItems: 'center',
     flexDirection: 'row',
@@ -269,12 +346,27 @@ const styles = StyleSheet.create({
     color: palette.textMuted,
     fontSize: typography.body,
   },
+  rideItem: {
+    gap: spacing.sm,
+    marginBottom: spacing.lg,
+  },
+  profileRideCard: {
+    marginBottom: 0,
+  },
+  deleteButton: {
+    alignSelf: 'flex-start',
+  },
   modalOverlay: {
     alignItems: 'center',
     backgroundColor: palette.overlay,
     flex: 1,
     justifyContent: 'center',
     padding: spacing.xl,
+  },
+  modalKeyboardWrap: {
+    flex: 1,
+    justifyContent: 'center',
+    width: '100%',
   },
   modalCard: {
     backgroundColor: palette.surface,

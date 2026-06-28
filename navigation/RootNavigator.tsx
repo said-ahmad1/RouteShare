@@ -3,8 +3,10 @@ import React from 'react';
 
 import { palette } from '../constants/theme';
 import { ChatScreen } from '../screens/chat/ChatScreen';
+import { InboxScreen } from '../screens/chat/InboxScreen';
 import { LoginScreen } from '../screens/auth/LoginScreen';
 import { RegisterScreen } from '../screens/auth/RegisterScreen';
+import { RideDetailsScreen } from '../screens/main/RideDetailsScreen';
 import { SplashScreen } from '../screens/SplashScreen';
 import { MainTabs } from './MainTabs';
 import type { RootStackParamList } from './types';
@@ -22,6 +24,8 @@ export const RootNavigator = () => (
     <Stack.Screen component={LoginScreen} name="Login" />
     <Stack.Screen component={RegisterScreen} name="Register" />
     <Stack.Screen component={MainTabs} name="MainTabs" />
+    <Stack.Screen component={InboxScreen} name="Inbox" />
+    <Stack.Screen component={RideDetailsScreen} name="RideDetails" />
     <Stack.Screen component={ChatScreen} name="Chat" />
   </Stack.Navigator>
 );

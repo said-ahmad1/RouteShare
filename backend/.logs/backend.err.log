@@ -1,0 +1,38 @@
+(node:15492) [MONGOOSE] Warning: Duplicate schema index on {"senderId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15492) [MONGOOSE] Warning: Duplicate schema index on {"reporterId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(node:15492) [MONGOOSE] Warning: Duplicate schema index on {"reportedUserId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(node:13452) [MONGOOSE] Warning: Duplicate schema index on {"senderId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13452) [MONGOOSE] Warning: Duplicate schema index on {"reporterId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(node:13452) [MONGOOSE] Warning: Duplicate schema index on {"reportedUserId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(node:22896) [MONGOOSE] Warning: Duplicate schema index on {"reporterId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22896) [MONGOOSE] Warning: Duplicate schema index on {"reportedUserId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+ GenericMMSError: Instance failed to start within 10000ms
+    at Timeout.<anonymous> (E:\rootshare\frontend\routeshare\backend\node_modules\mongodb-memory-server-core\src\util\MongoInstance.ts:383:21)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: spawn UNKNOWN
+    at ChildProcess.spawn (node:internal/child_process:441:11)
+    at Object.spawn (node:child_process:796:9)
+    at ensureServiceIsRunning (E:\rootshare\frontend\routeshare\backend\node_modules\esbuild\lib\main.js:2268:29)
+    at startSyncServiceWorker (E:\rootshare\frontend\routeshare\backend\node_modules\esbuild\lib\main.js:2474:19)
+    at Object.<anonymous> (E:\rootshare\frontend\routeshare\backend\node_modules\esbuild\lib\main.js:2515:3)
+    at Module._compile (node:internal/modules/cjs/loader:1830:14)
+    at Object..js (node:internal/modules/cjs/loader:1961:10)
+    at Module.load (node:internal/modules/cjs/loader:1553:32)
+    at Module._load (node:internal/modules/cjs/loader:1355:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19) {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'spawn',
+  name: 'TransformError'
+}
+
+Node.js v24.15.0

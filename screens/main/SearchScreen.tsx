@@ -12,33 +12,34 @@ import {
 import { ActionButton } from '../../components/ActionButton';
 import { DateTimeField } from '../../components/DateTimeField';
 import { EmptyState } from '../../components/EmptyState';
-import { FormInput } from '../../components/FormInput';
 import { RideCard } from '../../components/RideCard';
+import { LocationSearchField } from '../../components/LocationSearchField';
 import { ScreenContainer } from '../../components/ScreenContainer';
 import { ScreenHeader } from '../../components/ScreenHeader';
 import { palette, spacing } from '../../constants/theme';
 import { useApp } from '../../context/AppContext';
-import type { RidePost } from '../../types';
+import type { LocationSelection, RidePost } from '../../types';
 import type { RootStackParamList } from '../../navigation/types';
 import type { NavigationProp } from '@react-navigation/native';
 
 export const SearchScreen = () => {
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const { searchRides } = useApp();
-  const [fromLocation, setFromLocation] = useState('');
-  const [toLocation, setToLocation] = useState('');
+  const [fromLocation, setFromLocation] = useState<LocationSelection>({ text: '' });
+  const [toLocation, setToLocation] = useState<LocationSelection>({ text: '' });
   const [date, setDate] = useState<Date | null>(null);
   const [results, setResults] = useState<RidePost[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
+  const keyboardBehavior = Platform.OS === 'ios' ? 'padding' : 'height';
 
   const handleSearch = async () => {
     setIsSearching(true);
 
     try {
       const nextResults = await searchRides({
-        fromLocation,
-        toLocation,
+        fromLocation: fromLocation.text,
+        toLocation: toLocation.text,
         date,
       });
       setResults(nextResults);
@@ -49,8 +50,8 @@ export const SearchScreen = () => {
   };
 
   const clearFilters = () => {
-    setFromLocation('');
-    setToLocation('');
+    setFromLocation({ text: '' });
+    setToLocation({ text: '' });
     setDate(null);
     setResults([]);
     setHasSearched(false);
@@ -61,12 +62,17 @@ export const SearchScreen = () => {
       participantId: ride.author.id,
       participantName: ride.author.fullName,
       participantPhotoUri: ride.author.photoUri,
+      rideId: ride.id,
     });
+  };
+
+  const openRideDetails = (ride: RidePost) => {
+    navigation.navigate('RideDetails', { rideId: ride.id, ride });
   };
 
   return (
     <ScreenContainer>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
+      <KeyboardAvoidingView behavior={keyboardBehavior} style={styles.flex}>
         <FlatList
           contentContainerStyle={styles.listContent}
           data={results}
@@ -87,17 +93,19 @@ export const SearchScreen = () => {
                 title="Search rides"
               />
               <View style={styles.form}>
-                <FormInput
+                <LocationSearchField
                   icon="location-outline"
+                  helperText="Try a city, district, or landmark."
                   label="From"
-                  onChangeText={setFromLocation}
+                  onChange={setFromLocation}
                   placeholder="Departure city"
                   value={fromLocation}
                 />
-                <FormInput
+                <LocationSearchField
                   icon="flag-outline"
+                  helperText="Search the area or famous place they are going to."
                   label="To"
-                  onChangeText={setToLocation}
+                  onChange={setToLocation}
                   placeholder="Destination city"
                   value={toLocation}
                 />
@@ -119,7 +127,9 @@ export const SearchScreen = () => {
               {isSearching ? <ActivityIndicator color={palette.primary} style={styles.loader} /> : null}
             </View>
           }
-          renderItem={({ item }) => <RideCard onMessagePress={() => openChat(item)} ride={item} />}
+          renderItem={({ item }) => (
+            <RideCard onMessagePress={() => openChat(item)} onPress={() => openRideDetails(item)} ride={item} />
+          )}
           showsVerticalScrollIndicator={false}
         />
       </KeyboardAvoidingView>
