@@ -52,6 +52,12 @@ export const conversationsController = {
     res.status(201).json({ block });
   },
 
+  unblockUser: async (req: Request, res: Response) => {
+    const conversationId = String(req.params.id);
+    const result = await conversationsService.unblockUser(conversationId, req.user!.id, req.body.userId);
+    res.json(result);
+  },
+
   reportUser: async (req: Request, res: Response) => {
     const conversationId = String(req.params.id);
     const report = await conversationsService.reportUser(conversationId, req.user!.id, req.body);

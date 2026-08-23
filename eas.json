@@ -9,7 +9,11 @@
       "distribution": "internal"
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "http://10.114.17.226:4000/api",
+        "EXPO_PUBLIC_REALTIME_URL": "http://10.114.17.226:4000"
+      }
     },
     "production": {
       "autoIncrement": true

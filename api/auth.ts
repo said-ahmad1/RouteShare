@@ -1,7 +1,15 @@
 import axios from 'axios';
 
 import { apiClient, apiRootUrl } from './client';
-import type { AuthResponse, LoginInput, RegisterInput, User } from '../types';
+import type {
+  AuthResponse,
+  ForgotPasswordInput,
+  ForgotPasswordResponse,
+  LoginInput,
+  RegisterInput,
+  ResetPasswordInput,
+  User,
+} from '../types';
 
 type AuthEnvelope = {
   user: User;
@@ -34,6 +42,16 @@ export const authApi = {
 
   logout: async () => {
     await apiClient.post('/auth/logout');
+  },
+
+  requestPasswordReset: async (payload: ForgotPasswordInput): Promise<ForgotPasswordResponse> => {
+    const { data } = await apiClient.post<ForgotPasswordResponse>('/auth/forgot-password', payload);
+    return data;
+  },
+
+  resetPassword: async (payload: ResetPasswordInput): Promise<{ message: string }> => {
+    const { data } = await apiClient.post<{ message: string }>('/auth/reset-password', payload);
+    return data;
   },
 
   healthcheck: async () => axios.get(`${apiRootUrl}/health`),

@@ -1,6 +1,0 @@
-[2026-06-23T19:07:10.990Z] [INIT] Deep Copilot debug log started. file=e:\rootshare\frontend\routeshare\backend\.deep-copilot\logs\session-2026-06-23T19-07-10-989Z.log
-[2026-06-23T19:07:10.990Z] [ACTIVATE] {"version":"0.43.1"}
-[2026-06-23T19:07:11.010Z] [PROVIDERS_LOADED] {"count":4,"ids":["anthropic","custom","deepseek","openai"]}
-[2026-06-23T19:07:11.016Z] [TERMINAL_MONITOR_STARTED] {}
-[2026-06-23T19:07:11.019Z] [STATUSBAR_REGISTERED] {"id":"deepseekAgent.statusBar"}
-[2026-06-23T19:07:11.056Z] [INLINE_COMPLETION_REGISTERED]

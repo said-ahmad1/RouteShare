@@ -19,6 +19,120 @@ type LocationSuggestion = {
   longitude?: number;
 };
 
+type NominatimPlace = {
+  place_id: number | string;
+  osm_type?: string;
+  osm_id?: number | string;
+  display_name: string;
+  lat: string;
+  lon: string;
+  name?: string;
+  address?: Record<string, string | undefined>;
+};
+
+const mapsUserAgent = 'Routeshare/1.0 local-development';
+
+const toPakistanQuery = (query: string) =>
+  /\bpakistan\b/i.test(query) ? query : `${query}, Pakistan`;
+
+const toSuggestionTitle = (place: NominatimPlace) =>
+  place.name ||
+  place.address?.road ||
+  place.address?.suburb ||
+  place.address?.town ||
+  place.address?.city ||
+  place.address?.village ||
+  place.display_name.split(',')[0]?.trim() ||
+  place.display_name;
+
+const toSuggestionSubtitle = (place: NominatimPlace) => {
+  const parts = [
+    place.address?.suburb,
+    place.address?.town,
+    place.address?.city,
+    place.address?.district,
+    place.address?.state,
+    place.address?.country,
+  ].filter(Boolean);
+
+  return parts.length ? [...new Set(parts)].join(' | ') : undefined;
+};
+
+const osmSearch = async (query: string, limit: number): Promise<NominatimPlace[]> => {
+  const trimmedQuery = query.trim();
+  if (!trimmedQuery) {
+    return [];
+  }
+
+  const url = new URL('https://nominatim.openstreetmap.org/search');
+  url.searchParams.set('format', 'jsonv2');
+  url.searchParams.set('q', toPakistanQuery(trimmedQuery));
+  url.searchParams.set('countrycodes', 'pk');
+  url.searchParams.set('addressdetails', '1');
+  url.searchParams.set('dedupe', '1');
+  url.searchParams.set('limit', String(limit));
+  url.searchParams.set('accept-language', 'en');
+
+  const response = await fetch(url, {
+    headers: {
+      Accept: 'application/json',
+      'User-Agent': mapsUserAgent,
+    },
+  });
+  const data = (await response.json()) as NominatimPlace[] | { error?: string };
+
+  if (!response.ok || !Array.isArray(data)) {
+    throw new AppError(
+      422,
+      Array.isArray(data) ? 'Location lookup is unavailable.' : data.error ?? 'Location lookup is unavailable.',
+      'LOCATION_LOOKUP_FAILED'
+    );
+  }
+
+  return data;
+};
+
+const osmResolveLocation = async (query: string): Promise<GeocodedLocation> => {
+  const [firstResult] = await osmSearch(query, 1);
+
+  if (!firstResult) {
+    throw new AppError(422, 'Location could not be resolved. Try a nearby landmark or city name.', 'LOCATION_RESOLVE_FAILED');
+  }
+
+  const latitude = Number(firstResult.lat);
+  const longitude = Number(firstResult.lon);
+
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+    throw new AppError(422, 'Location coordinates are unavailable.', 'LOCATION_RESOLVE_FAILED');
+  }
+
+  return {
+    latitude,
+    longitude,
+    address: firstResult.display_name,
+    placeId: `osm:${firstResult.osm_type ?? 'place'}:${firstResult.osm_id ?? firstResult.place_id}`,
+  };
+};
+
+const osmSuggestions = async (query: string, limit: number): Promise<LocationSuggestion[]> => {
+  const places = await osmSearch(query, limit);
+
+  return places.map((place) => {
+    const latitude = Number(place.lat);
+    const longitude = Number(place.lon);
+
+    return {
+      id: `osm:${place.osm_type ?? 'place'}:${place.osm_id ?? place.place_id}`,
+      title: toSuggestionTitle(place),
+      subtitle: toSuggestionSubtitle(place),
+      description: place.display_name,
+      placeId: `osm:${place.osm_type ?? 'place'}:${place.osm_id ?? place.place_id}`,
+      latitude: Number.isFinite(latitude) ? latitude : undefined,
+      longitude: Number.isFinite(longitude) ? longitude : undefined,
+    };
+  });
+};
+
 const googleGeocode = async (address: string): Promise<GeocodedLocation> => {
   if (!env.GOOGLE_MAPS_API_KEY) {
     throw new AppError(503, 'Google Maps is not configured.', 'MAPS_NOT_CONFIGURED');
@@ -245,15 +359,53 @@ const mapboxResolveLocation = async (query: string): Promise<GeocodedLocation> =
   };
 };
 
-const geocode = (address: string) =>
-  env.MAP_PROVIDER === 'mapbox' ? mapboxResolveLocation(address) : googleResolveLocation(address);
+const hasGoogleMaps = Boolean(env.GOOGLE_MAPS_API_KEY);
+const hasMapbox = Boolean(env.MAPBOX_ACCESS_TOKEN);
+
+const geocode = (address: string) => {
+  if (env.MAP_PROVIDER === 'mapbox' && hasMapbox) {
+    return mapboxResolveLocation(address);
+  }
+
+  if (env.MAP_PROVIDER === 'google' && hasGoogleMaps) {
+    return googleResolveLocation(address);
+  }
+
+  if (hasGoogleMaps) {
+    return googleResolveLocation(address);
+  }
+
+  if (hasMapbox) {
+    return mapboxResolveLocation(address);
+  }
+
+  return osmResolveLocation(address);
+};
 
 export const mapsService = {
-  suggestLocations: async (query: string, limit = 6) =>
-    env.MAP_PROVIDER === 'mapbox' ? mapboxSuggestions(query, limit) : googleSuggestions(query, limit),
+  suggestLocations: async (query: string, limit = 6) => {
+    if (env.MAP_PROVIDER === 'mapbox' && hasMapbox) {
+      return mapboxSuggestions(query, limit);
+    }
 
-  resolveLocation: async (query: string, placeId?: string) =>
-    env.MAP_PROVIDER === 'mapbox' ? mapboxResolveLocation(query) : googleResolveLocation(query, placeId),
+    if (env.MAP_PROVIDER === 'google' && hasGoogleMaps) {
+      return googleSuggestions(query, limit);
+    }
+
+    return osmSuggestions(query, limit);
+  },
+
+  resolveLocation: async (query: string, placeId?: string) => {
+    if (env.MAP_PROVIDER === 'mapbox' && hasMapbox) {
+      return mapboxResolveLocation(query);
+    }
+
+    if (env.MAP_PROVIDER === 'google' && hasGoogleMaps) {
+      return googleResolveLocation(query, placeId);
+    }
+
+    return osmResolveLocation(query);
+  },
 
   routeHints: async (from: string, to: string) => {
     const [origin, destination] = await Promise.all([geocode(from), geocode(to)]);

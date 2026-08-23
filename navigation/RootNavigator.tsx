@@ -4,8 +4,10 @@ import React from 'react';
 import { palette } from '../constants/theme';
 import { ChatScreen } from '../screens/chat/ChatScreen';
 import { InboxScreen } from '../screens/chat/InboxScreen';
+import { ForgotPasswordScreen } from '../screens/auth/ForgotPasswordScreen';
 import { LoginScreen } from '../screens/auth/LoginScreen';
 import { RegisterScreen } from '../screens/auth/RegisterScreen';
+import { ResetPasswordScreen } from '../screens/auth/ResetPasswordScreen';
 import { RideDetailsScreen } from '../screens/main/RideDetailsScreen';
 import { SplashScreen } from '../screens/SplashScreen';
 import { MainTabs } from './MainTabs';
@@ -23,6 +25,8 @@ export const RootNavigator = () => (
     <Stack.Screen component={SplashScreen} name="Splash" />
     <Stack.Screen component={LoginScreen} name="Login" />
     <Stack.Screen component={RegisterScreen} name="Register" />
+    <Stack.Screen component={ForgotPasswordScreen} name="ForgotPassword" />
+    <Stack.Screen component={ResetPasswordScreen} name="ResetPassword" />
     <Stack.Screen component={MainTabs} name="MainTabs" />
     <Stack.Screen component={InboxScreen} name="Inbox" />
     <Stack.Screen component={RideDetailsScreen} name="RideDetails" />

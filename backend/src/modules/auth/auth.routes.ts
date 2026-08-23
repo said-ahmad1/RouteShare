@@ -5,7 +5,7 @@ import { requireAuth } from '../../middleware/auth';
 import { authRateLimit } from '../../middleware/rateLimit';
 import { validate } from '../../middleware/validate';
 import { authController } from './auth.controller';
-import { loginSchema, registerSchema } from './auth.schemas';
+import { forgotPasswordSchema, loginSchema, registerSchema, resetPasswordSchema } from './auth.schemas';
 
 export const authRouter = Router();
 
@@ -24,6 +24,18 @@ authRouter.post('/register', authRateLimit, validate(registerSchema), asyncHandl
  *     summary: Login and set HTTP-only auth cookies.
  */
 authRouter.post('/login', authRateLimit, validate(loginSchema), asyncHandler(authController.login));
+authRouter.post(
+  '/forgot-password',
+  authRateLimit,
+  validate(forgotPasswordSchema),
+  asyncHandler(authController.forgotPassword)
+);
+authRouter.post(
+  '/reset-password',
+  authRateLimit,
+  validate(resetPasswordSchema),
+  asyncHandler(authController.resetPassword)
+);
 authRouter.post('/refresh', authRateLimit, asyncHandler(authController.refresh));
 authRouter.post('/logout', asyncHandler(authController.logout));
 authRouter.post('/logout-everywhere', requireAuth, asyncHandler(authController.logoutEverywhere));

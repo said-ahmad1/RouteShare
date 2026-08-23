@@ -1,7 +1,10 @@
 import Constants from 'expo-constants';
+import { Platform } from 'react-native';
 
 const isProduction = process.env.NODE_ENV === 'production';
+const isExpoGo = Constants.executionEnvironment === 'storeClient';
 const backendPort = 4000;
+const fallbackHost = Platform.OS === 'android' ? '10.0.2.2' : 'localhost';
 
 const normalizeHost = (value?: string | null) => {
   if (!value) {
@@ -31,14 +34,11 @@ export const resolveApiBaseUrl = () => {
     return configuredUrl;
   }
 
-  if (isProduction) {
+  if (isProduction && !isExpoGo) {
     throw new Error('EXPO_PUBLIC_API_URL must be set for production builds.');
   }
 
-  const host = getDevHost();
-  if (!host) {
-    throw new Error('Unable to determine the development host for the backend API.');
-  }
+  const host = getDevHost() ?? fallbackHost;
 
   return `http://${host}:${backendPort}/api`;
 };

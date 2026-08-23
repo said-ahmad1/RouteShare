@@ -70,6 +70,7 @@ type AppContextValue = {
   ) => Promise<void>;
   sendTypingEvent: (participantId: string, isTyping: boolean, conversationId?: string) => void;
   blockUser: (participantId: string, reason?: string, conversationId?: string) => Promise<void>;
+  unblockUser: (participantId: string, conversationId?: string) => Promise<boolean>;
   reportUser: (
     participantId: string,
     reason: string,
@@ -449,6 +450,15 @@ export const AppProvider = ({ children }: { children: React.ReactNode }) => {
     await chatApi.blockUser(conversationId, participantId, reason);
   };
 
+  const unblockUser = async (participantId: string, conversationId?: string) => {
+    if (!currentUser || !conversationId) {
+      throw new Error('Please log in before unblocking a user.');
+    }
+
+    const result = await chatApi.unblockUser(conversationId, participantId);
+    return result.unblocked;
+  };
+
   const reportUser = async (
     participantId: string,
     reason: string,
@@ -598,6 +608,7 @@ export const AppProvider = ({ children }: { children: React.ReactNode }) => {
         sendMessage,
         sendTypingEvent,
         blockUser,
+        unblockUser,
         reportUser,
         updateProfile,
       }}>

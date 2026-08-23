@@ -75,6 +75,15 @@ export const blockSchema = z.object({
   }),
 });
 
+export const unblockSchema = z.object({
+  params: z.object({
+    id: z.string().uuid(),
+  }),
+  body: z.object({
+    userId: z.string().uuid(),
+  }),
+});
+
 export const reportSchema = z.object({
   params: z.object({
     id: z.string().uuid(),

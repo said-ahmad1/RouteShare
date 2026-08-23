@@ -13,6 +13,13 @@ export type RootStackParamList = {
   Splash: undefined;
   Login: undefined;
   Register: undefined;
+  ForgotPassword: undefined;
+  ResetPassword:
+    | {
+        token?: string;
+        email?: string;
+      }
+    | undefined;
   MainTabs: NavigatorScreenParams<MainTabParamList> | undefined;
   Inbox: undefined;
   RideDetails: {

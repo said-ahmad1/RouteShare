@@ -1,21 +1,28 @@
-import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
 import { notificationsApi } from '../api/notifications';
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: false,
-    shouldSetBadge: false,
-    shouldShowBanner: true,
-    shouldShowList: true,
-  }),
-});
+type ExpoNotificationsModule = typeof import('expo-notifications');
 
 let isConfigured = false;
 let registeredPushToken: string | null = null;
+let notificationsModule: ExpoNotificationsModule | null = null;
+
+const isExpoGo = Constants.appOwnership === 'expo';
+
+const loadNotificationsModule = async (): Promise<ExpoNotificationsModule | null> => {
+  if (isExpoGo && Platform.OS === 'android') {
+    return null;
+  }
+
+  try {
+    notificationsModule ??= await import('expo-notifications');
+    return notificationsModule;
+  } catch {
+    return null;
+  }
+};
 
 const projectId =
   Constants.easConfig?.projectId ??
@@ -28,6 +35,21 @@ export const configureNotifications = async () => {
   }
 
   try {
+    const Notifications = await loadNotificationsModule();
+    if (!Notifications) {
+      return false;
+    }
+
+    Notifications.setNotificationHandler({
+      handleNotification: async () => ({
+        shouldShowAlert: true,
+        shouldPlaySound: false,
+        shouldSetBadge: false,
+        shouldShowBanner: true,
+        shouldShowList: true,
+      }),
+    });
+
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync('default', {
         name: 'default',
@@ -57,6 +79,11 @@ export const registerPushNotifications = async () => {
   }
 
   try {
+    const Notifications = await loadNotificationsModule();
+    if (!Notifications) {
+      return null;
+    }
+
     const token = await Notifications.getExpoPushTokenAsync({ projectId });
     if (registeredPushToken === token.data) {
       return token.data;
@@ -84,6 +111,11 @@ export const sendLocalNotification = async (title: string, body: string) => {
   }
 
   try {
+    const Notifications = await loadNotificationsModule();
+    if (!Notifications) {
+      return;
+    }
+
     await Notifications.scheduleNotificationAsync({
       content: {
         title,

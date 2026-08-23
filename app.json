@@ -7,7 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "routeshare",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": false,
+    "newArchEnabled": true,
     "ios": {
       "bundleIdentifier": "com.ahmad05.routeshare",
       "supportsTablet": true

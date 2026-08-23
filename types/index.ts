@@ -134,6 +134,23 @@ export type LoginInput = {
   password: string;
 };
 
+export type ForgotPasswordInput = {
+  email: string;
+};
+
+export type ForgotPasswordResponse = {
+  message: string;
+  resetToken?: string;
+  resetUrl?: string;
+  expiresAt?: string;
+};
+
+export type ResetPasswordInput = {
+  token: string;
+  password: string;
+  confirmPassword: string;
+};
+
 export type RegisterInput = {
   fullName: string;
   email: string;

@@ -46,6 +46,7 @@ export const ChatScreen = ({ navigation, route }: ChatScreenProps) => {
     startConversation,
     sendMessage,
     blockUser,
+    unblockUser,
     reportUser,
     typingUsers,
   } = useApp();
@@ -209,6 +210,21 @@ export const ChatScreen = ({ navigation, route }: ChatScreenProps) => {
     }
   };
 
+  const handleUnblock = async () => {
+    try {
+      const wasUnblocked = await unblockUser(participantId, activeConversationId);
+      setIsModerationVisible(false);
+      Alert.alert(
+        wasUnblocked ? 'User unblocked' : 'No active block',
+        wasUnblocked
+          ? `${participantName} can message with you again.`
+          : `You had not blocked ${participantName} from this conversation.`
+      );
+    } catch (error) {
+      Alert.alert('Unable to unblock user', error instanceof Error ? error.message : 'Please try again.');
+    }
+  };
+
   const handleReport = async () => {
     try {
       await reportUser(
@@ -329,6 +345,7 @@ export const ChatScreen = ({ navigation, route }: ChatScreenProps) => {
                 value={reportDetails}
               />
               <ActionButton icon="ban-outline" onPress={handleBlock} title="Block user" variant="danger" />
+              <ActionButton icon="lock-open-outline" onPress={handleUnblock} title="Unblock user" variant="secondary" />
               <ActionButton icon="flag-outline" onPress={handleReport} title="Report user" variant="secondary" />
               <ActionButton
                 icon="close-outline"

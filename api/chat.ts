@@ -22,6 +22,11 @@ type BlockEnvelope = {
   block: Record<string, unknown>;
 };
 
+type UnblockEnvelope = {
+  blockedId: string;
+  unblocked: boolean;
+};
+
 type ReportEnvelope = {
   report: Record<string, unknown>;
 };
@@ -87,6 +92,14 @@ export const chatApi = {
     });
 
     return data.block;
+  },
+
+  unblockUser: async (conversationId: string, userId: string): Promise<UnblockEnvelope> => {
+    const { data } = await apiClient.post<UnblockEnvelope>(`/conversations/${conversationId}/unblock`, {
+      userId,
+    });
+
+    return data;
   },
 
   reportUser: async (

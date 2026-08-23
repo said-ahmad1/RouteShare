@@ -116,7 +116,7 @@ export const conversationsService = {
   list: async (userId: string) => {
     const conversations = await conversationsRepository.listForUser(userId);
 
-    return Promise.all(
+    const rows = await Promise.all(
       conversations.map(async (conversation) => {
         const serialized: any = serializeDocument(conversation as any);
         const participants = ((serialized.participants ?? []) as any[]).map(normalizeParticipant);
@@ -145,6 +145,8 @@ export const conversationsService = {
         };
       })
     );
+
+    return rows.filter((conversation) => conversation.participant);
   },
 
   start: async (userId: string, payload: CreateConversationInput) => {
@@ -276,6 +278,27 @@ export const conversationsService = {
       : null;
   },
 
+  markReadOnJoin: async (conversationId: string, userId: string) => {
+    const conversation = await ensureConversation(conversationId, userId);
+    const participantDocs: any[] = Array.isArray((conversation as any).participants)
+      ? (conversation as any).participants
+      : [];
+    const currentParticipant = participantDocs.find(
+      (participant: any) => String(participant.userId?._id ?? participant.userId) === userId
+    );
+    const unreadCount = await conversationsRepository.unreadCount(
+      conversationId,
+      userId,
+      currentParticipant?.lastReadAt ?? null
+    );
+
+    if (unreadCount <= 0) {
+      return null;
+    }
+
+    return conversationsService.markRead(conversationId, userId);
+  },
+
   blockUser: async (conversationId: string, blockerId: string, blockedId: string, reason?: string) => {
     const conversation = await ensureConversation(conversationId, blockerId);
     const participantDocs: any[] = Array.isArray((conversation as any).participants)
@@ -289,6 +312,25 @@ export const conversationsService = {
     }
 
     return conversationsRepository.blockUser(blockerId, blockedId, reason);
+  },
+
+  unblockUser: async (conversationId: string, blockerId: string, blockedId: string) => {
+    const conversation = await ensureConversation(conversationId, blockerId);
+    const participantDocs: any[] = Array.isArray((conversation as any).participants)
+      ? (conversation as any).participants
+      : [];
+    const isParticipant = participantDocs.some(
+      (participant: any) => String(participant.userId?._id ?? participant.userId) === blockedId
+    );
+    if (!isParticipant) {
+      throw forbidden('You can only unblock a participant in this conversation.');
+    }
+
+    const block = await conversationsRepository.unblockUser(blockerId, blockedId);
+    return {
+      unblocked: Boolean(block),
+      blockedId,
+    };
   },
 
   reportUser: async (

@@ -42,6 +42,10 @@ const mapNavigationUrl = (ride: {
 const toRideResponse = (ride: any) => {
   const plain = serializeDocument<any>(ride);
   const author = toPublicUser(plain.driverId) ?? null;
+  if (!author) {
+    return null;
+  }
+
   const fromLocation = plain.fromLocation ?? shortLocationLabel(plain.originAddress);
   const toLocation = plain.toLocation ?? shortLocationLabel(plain.destinationAddress);
 
@@ -107,7 +111,7 @@ export const ridesService = {
       ridesRepository.count(where),
     ]);
 
-    const mappedItems = items.map(toRideResponse);
+    const mappedItems = items.map(toRideResponse).filter((ride) => ride !== null);
 
     return {
       items: mappedItems,
@@ -125,7 +129,7 @@ export const ridesService = {
     };
 
     const items = await ridesRepository.list(where, 0, 100);
-    return items.map(toRideResponse);
+    return items.map(toRideResponse).filter((ride) => ride !== null);
   },
 
   getById: async (id: string) => {
@@ -135,7 +139,12 @@ export const ridesService = {
       throw notFound('Ride not found.');
     }
 
-    return toRideResponse(ride);
+    const response = toRideResponse(ride);
+    if (!response) {
+      throw notFound('Ride not found.');
+    }
+
+    return response;
   },
 
   create: async (_driverId: string, payload: CreateRideInput) => {
@@ -166,7 +175,12 @@ export const ridesService = {
       status: 'PUBLISHED',
     });
 
-    return toRideResponse(ride);
+    const response = toRideResponse(ride);
+    if (!response) {
+      throw notFound('Ride not found.');
+    }
+
+    return response;
   },
 
   delete: async (rideId: string, userId: string, userRole: Role) => {

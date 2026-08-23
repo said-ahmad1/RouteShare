@@ -207,6 +207,12 @@ export const conversationsRepository = {
       }
     ),
 
+  unblockUser: async (blockerId: string, blockedId: string) =>
+    BlockedUserModel.findOneAndDelete({
+      blockerId,
+      blockedId,
+    }),
+
   createReport: async (data: Record<string, unknown>) =>
     ReportModel.create(data).then((report) =>
       report.populate([

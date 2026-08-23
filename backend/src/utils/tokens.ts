@@ -19,11 +19,21 @@ export const verifyAccessToken = (token: string) =>
 
 export const createRefreshToken = () => crypto.randomBytes(48).toString('base64url');
 
-export const hashRefreshToken = (token: string) =>
+export const hashToken = (token: string) =>
   crypto.createHash('sha256').update(token).digest('hex');
+
+export const hashRefreshToken = hashToken;
+
+export const createPasswordResetToken = () => crypto.randomBytes(32).toString('base64url');
 
 export const refreshExpiry = () => {
   const expiresAt = new Date();
   expiresAt.setDate(expiresAt.getDate() + env.REFRESH_TOKEN_DAYS);
+  return expiresAt;
+};
+
+export const passwordResetExpiry = () => {
+  const expiresAt = new Date();
+  expiresAt.setMinutes(expiresAt.getMinutes() + env.PASSWORD_RESET_TTL_MINUTES);
   return expiresAt;
 };

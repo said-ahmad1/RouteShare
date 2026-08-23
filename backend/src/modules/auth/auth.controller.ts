@@ -39,6 +39,17 @@ export const authController = {
     res.status(204).send();
   },
 
+  forgotPassword: async (req: Request, res: Response) => {
+    const result = await authService.forgotPassword(req.body, metaFromRequest(req));
+    res.json(result);
+  },
+
+  resetPassword: async (req: Request, res: Response) => {
+    const result = await authService.resetPassword(req.body);
+    clearAuthCookies(res);
+    res.json(result);
+  },
+
   me: async (req: Request, res: Response) => {
     res.json({ user: req.user });
   },

@@ -13,6 +13,7 @@ import {
   reportSchema,
   sendMessageSchema,
   typingSchema,
+  unblockSchema,
 } from './conversations.schemas';
 
 export const conversationsRouter = Router();
@@ -41,4 +42,5 @@ conversationsRouter.post(
 conversationsRouter.post('/:id/read', validate(markReadSchema), asyncHandler(conversationsController.markRead));
 conversationsRouter.post('/:id/typing', validate(typingSchema), asyncHandler(conversationsController.typing));
 conversationsRouter.post('/:id/block', validate(blockSchema), asyncHandler(conversationsController.blockUser));
+conversationsRouter.post('/:id/unblock', validate(unblockSchema), asyncHandler(conversationsController.unblockUser));
 conversationsRouter.post('/:id/report', validate(reportSchema), asyncHandler(conversationsController.reportUser));

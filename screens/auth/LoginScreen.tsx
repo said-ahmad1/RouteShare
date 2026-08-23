@@ -94,6 +94,12 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
               title="Login"
             />
             <ActionButton
+              icon="key-outline"
+              onPress={() => navigation.navigate('ForgotPassword')}
+              title="Forgot password"
+              variant="secondary"
+            />
+            <ActionButton
               icon="person-add-outline"
               onPress={() => navigation.navigate('Register')}
               title="Create account"

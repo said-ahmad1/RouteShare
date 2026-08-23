@@ -6,14 +6,20 @@ import { env } from '../config/env';
 import { logger } from '../lib/logger';
 import { authRepository } from '../modules/auth/auth.repository';
 import { conversationsService } from '../modules/conversations/conversations.service';
-import type { SendMessageInput } from '../modules/conversations/conversations.schemas';
-import { unauthorized } from '../utils/errors';
+import {
+  conversationIdSchema,
+  markReadSchema,
+  sendMessageSchema,
+  typingSchema,
+} from '../modules/conversations/conversations.schemas';
+import { AppError, unauthorized } from '../utils/errors';
 import { verifyAccessToken } from '../utils/tokens';
 import { conversationRoom, setRealtimeServer, userRoom } from './bridge';
 
 type AuthenticatedSocket = Socket & {
   data: {
     user: Express.AuthUser;
+    joinedConversations?: Set<string>;
   };
 };
 
@@ -30,6 +36,99 @@ const tokenFromSocket = (socket: Socket) => {
   const authToken = typeof socket.handshake.auth?.token === 'string' ? socket.handshake.auth.token : undefined;
   const headerToken = bearerToken(socket.handshake.headers.authorization);
   return cookies.accessToken ?? authToken ?? headerToken;
+};
+
+const asRecord = (payload: unknown) =>
+  typeof payload === 'object' && payload !== null ? (payload as Record<string, unknown>) : {};
+
+const validationError = (details: unknown) =>
+  new AppError(422, 'Invalid realtime payload.', 'VALIDATION_ERROR', details);
+
+const parseConversationIdPayload = (payload: unknown) => {
+  const record = asRecord(payload);
+  const result = conversationIdSchema.safeParse({
+    params: {
+      id: record.conversationId,
+    },
+  });
+
+  if (!result.success) {
+    throw validationError(result.error.flatten());
+  }
+
+  return result.data.params.id;
+};
+
+const parseMessagePayload = (payload: unknown) => {
+  const record = asRecord(payload);
+  const result = sendMessageSchema.safeParse({
+    params: {
+      id: record.conversationId,
+    },
+    body: {
+      text: record.text,
+      attachments: record.attachments ?? [],
+    },
+  });
+
+  if (!result.success) {
+    throw validationError(result.error.flatten());
+  }
+
+  return {
+    conversationId: result.data.params.id,
+    body: result.data.body,
+  };
+};
+
+const parseReadPayload = (payload: unknown) => {
+  const record = asRecord(payload);
+  const result = markReadSchema.safeParse({
+    params: {
+      id: record.conversationId,
+    },
+    body: {
+      messageId: record.messageId,
+    },
+  });
+
+  if (!result.success) {
+    throw validationError(result.error.flatten());
+  }
+
+  return {
+    conversationId: result.data.params.id,
+    messageId: result.data.body.messageId,
+  };
+};
+
+const parseTypingPayload = (payload: unknown, isTyping: boolean) => {
+  const record = asRecord(payload);
+  const result = typingSchema.safeParse({
+    params: {
+      id: record.conversationId,
+    },
+    body: {
+      isTyping,
+    },
+  });
+
+  if (!result.success) {
+    throw validationError(result.error.flatten());
+  }
+
+  return result.data.params.id;
+};
+
+const ensureJoinedConversation = async (socket: AuthenticatedSocket, conversationId: string) => {
+  socket.data.joinedConversations ??= new Set<string>();
+  if (socket.data.joinedConversations.has(conversationId)) {
+    return;
+  }
+
+  await conversationsService.getMessages(conversationId, socket.data.user.id, undefined, 1);
+  socket.join(conversationRoom(conversationId));
+  socket.data.joinedConversations.add(conversationId);
 };
 
 export const attachRealtimeServer = (server: HttpServer) => {
@@ -75,31 +174,36 @@ export const attachRealtimeServer = (server: HttpServer) => {
     socket.join(userRoom(user.id));
     logger.info({ socketId: socket.id, userId: user.id }, 'Socket connected');
 
-    socket.on('conversation:join', async ({ conversationId }: { conversationId: string }, ack) => {
+    socket.on('conversation:join', async (payload: unknown, ack) => {
       try {
-        await conversationsService.getMessages(conversationId, user.id, undefined, 1);
-        socket.join(conversationRoom(conversationId));
+        const conversationId = parseConversationIdPayload(payload);
+        await ensureJoinedConversation(authed, conversationId);
+        await conversationsService.markReadOnJoin(conversationId, user.id);
         ack?.({ ok: true });
       } catch (error) {
         ack?.({ ok: false, error: error instanceof Error ? error.message : 'Unable to join conversation.' });
       }
     });
 
-    socket.on('conversation:leave', ({ conversationId }: { conversationId: string }) => {
-      socket.leave(conversationRoom(conversationId));
+    socket.on('conversation:leave', (payload: unknown) => {
+      try {
+        const conversationId = parseConversationIdPayload(payload);
+        socket.leave(conversationRoom(conversationId));
+        authed.data.joinedConversations?.delete(conversationId);
+      } catch (error) {
+        logger.warn(
+          { error, socketId: socket.id, userId: user.id },
+          'Rejected realtime leave payload'
+        );
+      }
     });
 
     socket.on(
       'message:send',
-      async (
-        payload: { conversationId: string; text?: string; attachments?: SendMessageInput['attachments'] },
-        ack
-      ) => {
+      async (payload: unknown, ack) => {
         try {
-          const result = await conversationsService.sendMessage(payload.conversationId, user.id, {
-            text: payload.text,
-            attachments: payload.attachments ?? [],
-          });
+          const parsed = parseMessagePayload(payload);
+          const result = await conversationsService.sendMessage(parsed.conversationId, user.id, parsed.body);
 
           ack?.({ ok: true, message: result.message });
         } catch (error) {
@@ -110,9 +214,10 @@ export const attachRealtimeServer = (server: HttpServer) => {
 
     socket.on(
       'message:read',
-      async ({ conversationId, messageId }: { conversationId: string; messageId?: string }, ack) => {
+      async (payload: unknown, ack) => {
         try {
-          await conversationsService.markRead(conversationId, user.id, messageId);
+          const parsed = parseReadPayload(payload);
+          await conversationsService.markRead(parsed.conversationId, user.id, parsed.messageId);
           ack?.({ ok: true });
         } catch (error) {
           ack?.({ ok: false, error: error instanceof Error ? error.message : 'Read receipt failed.' });
@@ -120,22 +225,30 @@ export const attachRealtimeServer = (server: HttpServer) => {
       }
     );
 
-    socket.on('typing:start', ({ conversationId }: { conversationId: string }) => {
-      socket.to(conversationRoom(conversationId)).emit('typing:update', {
-        conversationId,
-        userId: user.id,
-        fullName: user.fullName,
-        isTyping: true,
-      });
+    const emitTyping = async (payload: unknown, isTyping: boolean) => {
+      try {
+        const conversationId = parseTypingPayload(payload, isTyping);
+        await ensureJoinedConversation(authed, conversationId);
+        socket.to(conversationRoom(conversationId)).emit('typing:update', {
+          conversationId,
+          userId: user.id,
+          fullName: user.fullName,
+          isTyping,
+        });
+      } catch (error) {
+        logger.warn(
+          { error, socketId: socket.id, userId: user.id },
+          'Rejected realtime typing payload'
+        );
+      }
+    };
+
+    socket.on('typing:start', (payload: unknown) => {
+      void emitTyping(payload, true);
     });
 
-    socket.on('typing:stop', ({ conversationId }: { conversationId: string }) => {
-      socket.to(conversationRoom(conversationId)).emit('typing:update', {
-        conversationId,
-        userId: user.id,
-        fullName: user.fullName,
-        isTyping: false,
-      });
+    socket.on('typing:stop', (payload: unknown) => {
+      void emitTyping(payload, false);
     });
 
     socket.on('disconnect', (reason) => {
